@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ArrowUpRight, Github, X } from 'lucide-react';
-import { achievements, certifications, experience, projects, profile } from '../data/portfolio';
+import { experience, projects, profile } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,17 +140,4 @@ export function Experience() {
 }
 
 
-export function Achievements() {
-  return (
-    <section className="recognition-section paper-section" id="recognition">
-      <div className="section-shell">
-        <Reveal className="section-kicker"><span>05</span> / RECOGNITION &amp; LEARNING</Reveal>
-        <div className="recognition-grid">
-          <div className="recognition-column"><Reveal><h2 className="editorial-heading">Wins &amp;<br /><em>milestones.</em></h2></Reveal><div className="recognition-list">{achievements.map((item, index) => <Reveal key={item}><p className="recognition-row"><span>0{index + 1}</span>{item}</p></Reveal>)}</div></div>
-          <div className="recognition-column certification-column"><Reveal><h2 className="editorial-heading">Learning<br /><em>in progress.</em></h2></Reveal><table className="credential-ledger"><thead><tr><th>Issuer</th><th>Credential</th></tr></thead><tbody>{certifications.map(item=><tr key={item}><td>{item.startsWith("Oracle")?"Oracle":item.startsWith("Azure")?"Microsoft":"Databricks"}</td><td>{item}</td></tr>)}</tbody></table><p>AWS Cloud Practitioner — in progress</p></div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
+export { Achievements } from './DryingLine';
