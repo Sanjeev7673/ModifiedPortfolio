@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {motion,useReducedMotion} from 'framer-motion';
-import {ArrowUpRight,UserRound,Video,FileText,Trophy,MapPin,Wrench,Hospital,ShoppingBag,Truck,Clock,Brain,Users,Car} from 'lucide-react';
+import {ArrowUpRight,UserRound,Video,FileText,Trophy,Wrench,Hospital,ShoppingBag,Clock,Brain,Users,Car} from 'lucide-react';
 import {projects} from '../data/portfolio';
 import './PlateFolio.css';
 const stories=[
