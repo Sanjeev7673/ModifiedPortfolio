@@ -1,0 +1,6 @@
+.portrait-column .portrait-image-frame.portrait-reveal,:root[data-theme="night"] .portrait-column .portrait-image-frame.portrait-reveal{border:0;background:transparent;box-shadow:none;transform:none;transition:none;aspect-ratio:.86;touch-action:pan-y;--reveal-x:50%;--reveal-y:50%;--reveal-radius:clamp(55px,9vw,115px)}
+.portrait-column .portrait-reveal .portrait-image{position:absolute;inset:auto;left:-55%;top:-65%;width:190%;height:auto;max-width:none;object-fit:contain;filter:grayscale(1);animation:none!important;transform:none!important;pointer-events:none;user-select:none}
+.portrait-column .portrait-reveal .portrait-colour-layer{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s ease;mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--reveal-radius) at var(--reveal-x) var(--reveal-y),#000 65%,transparent 100%)}
+.portrait-column .portrait-reveal .portrait-colour{filter:none}
+.portrait-column .portrait-reveal.is-loaded[data-reveal="true"] .portrait-colour-layer{opacity:1}
+@media(prefers-reduced-motion:reduce){.portrait-colour-layer{transition:none!important}}

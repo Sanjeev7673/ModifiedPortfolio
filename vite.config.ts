@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
-const profileImageAvailable = existsSync(resolve(projectRoot, 'public/images/sanjeev-profile.jpg'));
+const profileImageAvailable = existsSync(resolve(projectRoot, 'public/images/sanjeev-profile.png'));
 const projectPreviewImages = {
   '01': existsSync(resolve(projectRoot, 'public/images/projects/sportiq-preview.webp')),
   '02': existsSync(resolve(projectRoot, 'public/images/projects/localz-preview.webp')),

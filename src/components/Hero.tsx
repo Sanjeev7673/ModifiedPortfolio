@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type PointerEvent } from 'react';
+import './PortraitReveal.css';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { profile, roles } from '../data/portfolio';
@@ -75,9 +76,10 @@ export function Hero() {
 
       <motion.div className="portrait-column" initial={{ opacity: 1, y: reduceMotion ? 0 : 18, clipPath: reduceMotion ? 'inset(0% 0 0 0)' : 'inset(8% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
         {showPortrait ? (
-          <div className={`portrait-image-frame ${portraitLoaded ? 'is-loaded' : ''}`}>
-            {/* Replace public/images/sanjeev-profile.jpg with your portrait and keep this filename. */}
-            <img className="portrait-image" src="/images/sanjeev-profile.jpg" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
+          <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
+            {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
+            <img className="portrait-image" src="/images/sanjeev-profile.png" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
+            <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" src="/images/sanjeev-profile.png" alt="" draggable={false} /></div>
             {!portraitLoaded && <div className="portrait-placeholder" aria-hidden="true"><div className="portrait-monogram">SK</div><div className="portrait-placeholder-label"><span>LOADING PORTRAIT</span><span>4 : 5</span></div></div>}
           </div>
         ) : (
@@ -86,7 +88,7 @@ export function Hero() {
             <span className="portrait-corner corner-bl" /><span className="portrait-corner corner-br" />
             <div className="portrait-monogram">SK</div>
             <div className="portrait-placeholder-label"><span>PORTRAIT IMAGE SLOT</span><span>4 : 5</span></div>
-            <span className="portrait-replace">Add /public/images/sanjeev-profile.jpg</span>
+            <span className="portrait-replace">Add /public/images/sanjeev-profile.png</span>
           </div>
         )}
         <div className="portrait-caption"><span>01 / COIMBATORE, INDIA</span><span>BE CSE · EXPECTED 2028</span></div>
