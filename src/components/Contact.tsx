@@ -16,7 +16,7 @@ const fieldVariants: Variants = {
 
 const footerLinks = [
   ['home', 'Home'], ['about', 'About'], ['expertise', 'Expertise'],
-  ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact'],
+  ['projects', 'Projects'], ['experience', 'Experience'], ['recognition', 'Recognition'], ['contact', 'Contact'],
 ];
 
 export function Contact() {
@@ -28,7 +28,7 @@ export function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      setCopied(false);
     }
   }
 

@@ -15,7 +15,7 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 1, y: 8 }}
       whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.68, delay: staggerDelay, ease: [0.2, 0.7, 0.2, 1] }}
@@ -71,15 +71,15 @@ export function Projects() {
             <Reveal key={project.number} className={`project-entry project-entry-${index + 1}`}>
               <article id={`project-${project.number}`} className={`project-item ${expanded === project.title ? 'is-expanded' : ''}`}>
                 <motion.button className="project-preview" type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} onPointerMove={movePreview} onPointerLeave={resetPreview} initial={{ clipPath: 'inset(0% 0% 0% 0%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>
-                  <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading="eager" decoding="async" />
+                  <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading={index===0?"eager":"lazy"} decoding="async" />
                   <ProjectMotion theme={project.theme}/><span className="concept-label">{__PROJECT_PREVIEW_IMAGES__[project.number] ? "Project visual" : "Concept illustration"}</span><span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
                 </motion.button>
                 <div className="project-meta"><span>{project.category}</span><motion.span initial={{ opacity: 1, y: 7, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.42 }}>{project.number} / 06</motion.span></div>
                 <div className="project-title-line"><h3>{project.title}</h3><button type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>{expanded === project.title ? 'CLOSE DETAILS' : 'VIEW DETAILS'} <ArrowUpRight size={14} /></button></div>
                 {expanded === project.title && <div id={`project-detail-${project.number}`} className="project-detail">
-                    <h4>Project overview</h4><p>{project.description}</p><h4>Technology stack</h4>
-                    <div className="project-tech">{project.technologies.length ? project.technologies.map((technology) => <span key={technology}>{technology}</span>) : <span>Technologies not specified</span>}</div>
-                    {project.href && <a className="verified-repo" href={project.href} target="_blank" rel="noreferrer"><Github size={15} /> VIEW VERIFIED GITHUB REPOSITORY <ArrowUpRight size={13} /></a>}
+                    <h4>Project overview</h4><p>{project.description}</p>{project.technologies.length>0&&<h4>Technology stack</h4>}
+                    <div className="project-tech">{project.technologies.length ? project.technologies.map((technology) => <span key={technology}>{technology}</span>) : null}</div>
+                    {project.href && <a className="verified-repo" href={project.href} target="_blank" rel="noreferrer"><Github size={15} /> VIEW GITHUB REPOSITORY <ArrowUpRight size={13} /></a>}
                   </div>}
               </article>
             </Reveal>
@@ -142,7 +142,7 @@ export function Experience() {
 
 export function Achievements() {
   return (
-    <section className="recognition-section paper-section">
+    <section className="recognition-section paper-section" id="recognition">
       <div className="section-shell">
         <Reveal className="section-kicker"><span>05</span> / RECOGNITION &amp; LEARNING</Reveal>
         <div className="recognition-grid">

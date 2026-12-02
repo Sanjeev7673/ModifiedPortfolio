@@ -15,11 +15,11 @@ export function Hero() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if(document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
+      if(reduceMotion || document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
       setRoleIndex((current) => (current + 1) % roles.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -86,7 +86,7 @@ export function Hero() {
         <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.22, duration: 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
       </div>
 
-      <motion.div className="portrait-column" initial={{ opacity: 1, y: reduceMotion ? 0 : 18, clipPath: reduceMotion ? 'inset(0% 0 0 0)' : 'inset(8% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.div className="portrait-column" initial={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
         {showPortrait ? (
           <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
             {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
