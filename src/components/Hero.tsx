@@ -37,6 +37,17 @@ export function Hero() {
     };
   }, [reduceMotion]);
 
+  const reveal = (event: PointerEvent<HTMLDivElement>) => {
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--reveal-x', (event.clientX - rect.left) + 'px');
+    el.style.setProperty('--reveal-y', (event.clientY - rect.top) + 'px');
+    el.dataset.reveal = 'true';
+  };
+  const hideReveal = (event: PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.dataset.reveal = 'false';
+  };
+
   return (
     <section className={`hero ${introSettled ? 'is-entered' : ''}`} id="home" aria-labelledby="hero-title">
       <motion.div className="hero-wash" aria-hidden="true" initial={{ scaleX: reduceMotion ? 1 : 0.84 }} animate={{ scaleX: 1 }} transition={{ duration: reduceMotion ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }} />
