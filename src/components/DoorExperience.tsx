@@ -27,7 +27,7 @@ export function DoorExperience() {
       <div className="section-shell">
         <Reveal className="section-kicker"><span>02</span> / EXPERTISE</Reveal>
         <Reveal className="doors-intro">
-          <h2>Magic happens<br /><em>behind the doors.</em></h2>
+          <h2>Step inside<br /><em>my technical world.</em></h2>
           <p>Five paths I&apos;m exploring through study, practice and projects.</p>
         </Reveal>
         <div className="door-track" aria-label="Explore skill categories">

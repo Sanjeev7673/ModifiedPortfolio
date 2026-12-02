@@ -14,8 +14,8 @@ export function Reveal({ children, className = '' }: { children: ReactNode; clas
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 1, y: 24, x: className.includes('projects-intro') ? 14 : 0, scale: className.includes('project-entry') ? 0.99 : 1 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 1, y: 0 }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.68, delay: staggerDelay, ease: [0.2, 0.7, 0.2, 1] }}
     >{children}</motion.div>
@@ -64,13 +64,13 @@ export function Projects() {
     <section className="projects-section paper-section" id="projects">
       <div className="section-shell">
         <Reveal className="section-kicker"><span>03</span> / SELECTED PROJECTS</Reveal>
-        <div className="projects-heading-row"><Reveal><h2 className="editorial-heading">A few things<br /><em>I&apos;ve been building.</em></h2></Reveal><Reveal className="projects-intro"><p>Projects across AI, applications, cloud and interactive experiences.</p><span>SCROLL TO EXPLORE <ArrowDownRight size={14} /></span></Reveal></div>
+        <div className="projects-heading-row"><Reveal><h2 className="editorial-heading">A few things<br /><em>I&apos;ve been building.</em></h2></Reveal><Reveal className="projects-intro"><p>Projects across AI, applications, cloud and interactive experiences.</p><span>EXPLORE THE BUILDS <ArrowDownRight size={14} /></span></Reveal></div>
         <div className="project-list">
           {projects.map((project, index) => (
             <Reveal key={project.number} className={`project-entry project-entry-${index + 1}`}>
               <article className={`project-item ${expanded === project.title ? 'is-expanded' : ''}`}>
-                <motion.button className="project-preview" type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} onPointerMove={movePreview} onPointerLeave={resetPreview} initial={{ clipPath: reduceMotion ? 'inset(0% 0% 0% 0%)' : 'inset(4% 2% 4% 2%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>
-                  <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading="lazy" decoding="async" />
+                <motion.button className="project-preview" type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} onPointerMove={movePreview} onPointerLeave={resetPreview} initial={{ clipPath: 'inset(0% 0% 0% 0%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>
+                  <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading="eager" decoding="async" />
                   <span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
                 </motion.button>
                 <div className="project-meta"><span>{project.category}</span><motion.span initial={{ opacity: 1, y: 7, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.42 }}>{project.number} / 06</motion.span></div>
@@ -129,7 +129,7 @@ export function Experience() {
     <section ref={timelineRef} className="experience-section paper-section" id="experience">
       <div className="section-shell">
         <Reveal className="section-kicker"><span>04</span> / EXPERIENCE &amp; EDUCATION</Reveal>
-        <Reveal><h2 className="editorial-heading timeline-heading">Let&apos;s go back<br /><em>in time.</em></h2></Reveal>
+        <Reveal><h2 className="editorial-heading timeline-heading">Built through<br /><em>experience.</em></h2></Reveal>
         <div className="timeline-list">
           {experience.map((item, index) => <Reveal key={`${item.period}-${item.role}`} className={`timeline-reveal timeline-item-${index + 1}`}><article className="timeline-row"><p className="timeline-year">{item.year}</p><div className="timeline-body"><p className="timeline-period">{item.period}</p><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><span className="timeline-count">{String(index + 1).padStart(2, '0')}</span><span className="timeline-progress-rule" aria-hidden="true" /></article></Reveal>)}
         </div>

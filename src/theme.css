@@ -358,3 +358,15 @@ body,.site-header .menu-trigger,.local-clock,.menu-overlay,.hero,.paper-section,
 .door-journey-room{width:min(900px,100%);min-height:min(65vh,600px);display:flex;flex-direction:column;justify-content:center;gap:32px;padding:clamp(24px,6vw,80px);border:1px solid var(--rule);background:var(--paper-light);border-radius:160px 160px 12px 12px;box-shadow:0 25px 90px #0002}
 .door-journey-back{align-self:flex-start;border:1px solid var(--rule);border-radius:30px;background:var(--paper);color:var(--ink);padding:12px 20px;cursor:pointer}
 .door-journey .door-detail-panel{display:flex;flex-direction:column;gap:24px;color:var(--ink);margin:0}.door-journey .door-detail-panel h3{font-size:clamp(32px,6vw,72px);line-height:1.05}
+
+/* Phase 1: contrast and stable content geometry */
+:root[data-theme="night"] .pill-dark{background:#f4f0e9;color:#24231f}
+:root[data-theme="night"] .pill-dark:hover{background:#ded5c6;color:#24231f}
+:root[data-theme="night"] .pill-dark span{background:#24231f;color:#f4f0e9}
+:root[data-theme="night"] .preview-open{color:#24231f}
+.header-mark{position:absolute;left:50%;transform:translateX(-50%)}
+.project-preview{isolation:isolate}
+.sk-intro.sk-intro-nonblocking{pointer-events:none;animation:phase-one-intro-failsafe 2.5s forwards}
+.sk-intro-nonblocking .sk-intro-skip{pointer-events:auto;opacity:1!important;animation:none!important;z-index:5}
+@keyframes phase-one-intro-failsafe{0%,70%{visibility:visible}100%{visibility:hidden;opacity:0}}
+@media(prefers-reduced-motion:reduce){.sk-intro-nonblocking{display:none!important}}

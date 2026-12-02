@@ -32,11 +32,6 @@ function readSavedTheme(): PortfolioTheme {
   }
 }
 
-function getLocalTime() {
-  return new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata',
-  }).format(new Date());
-}
 
 function createPendulumTween(pendulum: HTMLSpanElement) {
   return gsap.to(pendulum, {
@@ -51,7 +46,6 @@ function createPendulumTween(pendulum: HTMLSpanElement) {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [time, setTime] = useState(getLocalTime);
   const [theme, setTheme] = useState<PortfolioTheme>(readSavedTheme);
   const [dragging, setDragging] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,10 +60,6 @@ export function Navbar() {
   const didDragRef = useRef(false);
   const ignoreClickUntilRef = useRef(0);
 
-  useEffect(() => {
-    const timer = window.setInterval(() => setTime(getLocalTime()), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     const updateScrollState = () => setScrolled(window.scrollY > window.innerHeight * 0.55);
@@ -262,7 +252,6 @@ export function Navbar() {
           {open ? <X size={15} /> : <Menu size={15} />}<span>{open ? 'CLOSE' : 'MENU'}</span>
         </button>
         <a className="header-mark" href="#home" aria-label="Sanjeev Kesavan, home">SK<span>.</span></a>
-        <div className="local-clock"><span>LOCAL TIME</span><strong>{time}</strong></div>
         <button
           className={`hanging-cord ${scrolled ? 'is-scrolled' : ''} ${dragging ? 'is-dragging' : ''}`}
           type="button"
