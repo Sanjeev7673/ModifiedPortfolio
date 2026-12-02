@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="70" x2="1110" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#172422"/><stop offset="1" stop-color="#0c1112"/></linearGradient>
+    <linearGradient id="lime" x1="325" y1="220" x2="805" y2="690" gradientUnits="userSpaceOnUse"><stop stop-color="#d4f271"/><stop offset="1" stop-color="#8eb44d"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#d8e2d0" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" fill="url(#grid)"/>
+  <path d="M0 94H1200" stroke="#fff" stroke-opacity=".11"/><path d="M84 95V900" stroke="#fff" stroke-opacity=".1"/>
+  <path d="M40 45h28v28H40z" rx="8" fill="#d4f271"/><path d="M47 64l7-14 7 14" stroke="#182018" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="66" fill="#f2f4ed" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="3">SPORTIQ</text>
+  <text x="945" y="63" fill="#91a198" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">MOVEMENT INTELLIGENCE</text>
+  <rect x="113" y="133" width="976" height="615" rx="18" fill="#101919" stroke="#ffffff" stroke-opacity=".12"/>
+  <text x="150" y="181" fill="#a8b7ae" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SESSION / MOVEMENT ANALYSIS</text>
+  <rect x="148" y="210" width="595" height="495" rx="12" fill="#17231f" stroke="#c8ec7c" stroke-opacity=".18"/>
+  <path d="M445 210V705M148 457H743" stroke="#d7e4d5" stroke-opacity=".12"/>
+  <circle cx="445" cy="457" r="105" stroke="#d7e4d5" stroke-opacity=".12"/>
+  <path d="M150 360c120-70 204-95 295-85 118 13 183 94 296 85M150 553c115 56 216 85 295 82 100-4 197-53 296-82" stroke="#b9d578" stroke-opacity=".24" stroke-width="2" stroke-dasharray="7 11"/>
+  <path d="M375 391l43-60 59 20 33 91-25 34-65-34-45 60-47-10 33-74-45-27 21-43z" fill="url(#lime)" fill-opacity=".82"/>
+  <circle cx="420" cy="312" r="25" fill="#e4f6b2"/>
+  <path d="M420 312L375 391 460 351 510 442 440 442 363 506 318 496" stroke="#efffae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#f4ffce" stroke="#9dbd5c" stroke-width="3"><circle cx="420" cy="312" r="7"/><circle cx="375" cy="391" r="7"/><circle cx="460" cy="351" r="7"/><circle cx="510" cy="442" r="7"/><circle cx="440" cy="442" r="7"/><circle cx="363" cy="506" r="7"/><circle cx="318" cy="496" r="7"/></g>
+  <path d="M751 226H1053M751 356H1053M751 486H1053M751 616H1053" stroke="#fff" stroke-opacity=".12"/>
+  <text x="786" y="270" fill="#8fa098" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">POSE TRACKING</text>
+  <text x="786" y="312" fill="#f1f3eb" font-family="Arial,sans-serif" font-size="24">Movement map</text>
+  <path d="M786 330H1018" stroke="#c9ee78" stroke-width="2"/>
+  <text x="786" y="400" fill="#8fa098" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">LIVE SESSION</text>
+  <circle cx="800" cy="431" r="5" fill="#d4f271"/><text x="817" y="437" fill="#e8ede4" font-family="Arial,sans-serif" font-size="15">Tracking ready</text>
+  <text x="786" y="531" fill="#8fa098" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">TRAINING VIEW</text>
+  <path d="M786 566h232M786 584h170M786 602h199" stroke="#58685e" stroke-width="7" stroke-linecap="round"/>
+  <text x="149" y="789" fill="#92a29a" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">FLUTTER <tspan fill="#59675f">/</tspan> TENSORFLOW LITE <tspan fill="#59675f">/</tspan> MEDIAPIPE</text>
+  <text x="1050" y="789" fill="#d4f271" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="end">01 — SPORT TECH</text>
+</svg>

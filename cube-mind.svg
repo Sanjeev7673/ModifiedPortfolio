@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="10" x2="1100" y2="860" gradientUnits="userSpaceOnUse"><stop stop-color="#242326"/><stop offset="1" stop-color="#111214"/></linearGradient>
+    <linearGradient id="front" x1="420" y1="360" x2="660" y2="670" gradientUnits="userSpaceOnUse"><stop stop-color="#e4a77d"/><stop offset="1" stop-color="#a96857"/></linearGradient>
+    <linearGradient id="side" x1="635" y1="334" x2="834" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#8d8dc5"/><stop offset="1" stop-color="#555683"/></linearGradient>
+    <linearGradient id="top" x1="386" y1="250" x2="725" y2="404" gradientUnits="userSpaceOnUse"><stop stop-color="#f2d39b"/><stop offset="1" stop-color="#c99a75"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 325 -440 0 633 481)" gradientUnits="userSpaceOnUse"><stop stop-color="#8582b9" stop-opacity=".24"/><stop offset="1" stop-color="#8582b9" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" fill="url(#glow)"/>
+  <path d="M0 94H1200" stroke="#fff" stroke-opacity=".12"/>
+  <rect x="42" y="33" width="31" height="31" rx="8" fill="#e6b487"/><path d="M49 42h17v14H49z" stroke="#292528" stroke-width="2"/><path d="M52 39v-4h11v4" stroke="#292528" stroke-width="2"/>
+  <text x="87" y="58" fill="#f0e9df" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">CUBE MIND</text>
+  <text x="967" y="58" fill="#96919a" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">INTERACTIVE GEOMETRY</text>
+  <path d="M600 215L827 343 827 602 600 735 373 602 373 343 600 215Z" stroke="#a29cc5" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M600 267L778 368 778 569 600 672 422 569 422 368 600 267Z" stroke="#d9c5a5" stroke-opacity=".25" stroke-width="2" stroke-dasharray="8 11"/>
+  <path d="M600 316L718 383 718 518 600 586 482 518 482 383 600 316Z" stroke="#aaa6d2" stroke-opacity=".24"/>
+  <path d="M600 282L809 400 600 518 391 400 600 282Z" fill="url(#top)"/>
+  <path d="M391 400L600 518V760L391 641V400Z" fill="url(#front)"/>
+  <path d="M809 400L600 518V760L809 641V400Z" fill="url(#side)"/>
+  <path d="M600 282V518M391 400L600 518 809 400M600 518V760" stroke="#fff1dc" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M481 335L600 401 719 335" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><path d="M481 466v107l119 68m119-175v107l-119 68" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  <circle cx="600" cy="282" r="7" fill="#fff0cb"/><circle cx="391" cy="400" r="6" fill="#efbb91"/><circle cx="809" cy="400" r="6" fill="#b0acd9"/>
+  <text x="105" y="792" fill="#a29ba0" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">REACT <tspan fill="#645f69">/</tspan> THREE.JS <tspan fill="#645f69">/</tspan> WEBGL</text>
+  <text x="1090" y="792" fill="#d1b08a" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="end">04 — 3D WEB</text>
+</svg>

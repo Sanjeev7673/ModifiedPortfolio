@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="100" y1="60" x2="1080" y2="850" gradientUnits="userSpaceOnUse"><stop stop-color="#e8e6df"/><stop offset="1" stop-color="#d5d9d4"/></linearGradient>
+    <linearGradient id="cloud" x1="314" y1="224" x2="819" y2="584" gradientUnits="userSpaceOnUse"><stop stop-color="#9bc0bd"/><stop offset="1" stop-color="#688e91"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="11" flood-color="#344648" flood-opacity=".13"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <path d="M0 94H1200" stroke="#454d49" stroke-opacity=".15"/>
+  <rect x="42" y="32" width="32" height="32" rx="9" fill="#678f8d"/><path d="M50 46c1-5 7-7 11-4 4 0 7 3 7 7s-3 7-7 7H50a5 5 0 0 1 0-10z" fill="#f4f2eb"/>
+  <text x="88" y="58" fill="#2d3938" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">CLOUDMART</text>
+  <text x="976" y="58" fill="#77827c" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">CLOUD COMMERCE</text>
+  <rect x="65" y="132" width="1070" height="640" rx="17" fill="#f5f4ee" stroke="#c6cdc7" filter="url(#shadow)"/>
+  <rect x="65" y="132" width="1070" height="64" rx="17" fill="#efeee8"/><path d="M65 196H1135" stroke="#d0d5cf"/>
+  <circle cx="101" cy="164" r="7" fill="#b7c7bd"/><circle cx="125" cy="164" r="7" fill="#d9cda6"/><circle cx="149" cy="164" r="7" fill="#c89f8f"/>
+  <rect x="287" y="150" width="493" height="27" rx="13" fill="#e2e5df"/><circle cx="310" cy="164" r="5" stroke="#7c8e85" stroke-width="2"/><path d="M314 168l5 5" stroke="#7c8e85" stroke-width="2"/>
+  <circle cx="1022" cy="164" r="12" fill="#d7e4dc"/><path d="M1016 164h12m-6-6v12" stroke="#678f80" stroke-width="2"/>
+  <text x="107" y="244" fill="#75827a" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">CLOUDMART / STORE OVERVIEW</text>
+  <text x="107" y="291" fill="#303b37" font-family="Arial,sans-serif" font-size="29" font-weight="700">Cloud-powered commerce</text>
+  <text x="107" y="319" fill="#79847c" font-family="Arial,sans-serif" font-size="14">A connected storefront and service dashboard.</text>
+  <rect x="107" y="350" width="458" height="268" rx="13" fill="#e2ebe5"/>
+  <path d="M107 501h458" stroke="#c2d1c7"/><path d="M335 350v268" stroke="#c2d1c7"/>
+  <path d="M233 423c0-36 29-65 65-65s65 29 65 65c0 49-65 113-65 113s-65-64-65-113z" fill="url(#cloud)"/><circle cx="298" cy="421" r="21" fill="#f3f5ef"/>
+  <path d="M168 568h119M167 588h78M373 568h147M373 588h101" stroke="#93a79a" stroke-width="7" stroke-linecap="round"/>
+  <rect x="602" y="350" width="493" height="126" rx="13" fill="#f0f0e9" stroke="#d9ddd5"/><text x="632" y="388" fill="#78847b" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">SERVICES</text>
+  <circle cx="646" cy="430" r="17" fill="#d9e7df"/><path d="M638 430h16m-8-8v16" stroke="#668f82" stroke-width="2"/><path d="M677 425h115" stroke="#58695e" stroke-width="8" stroke-linecap="round"/><path d="M677 443h78" stroke="#b4beb5" stroke-width="6" stroke-linecap="round"/>
+  <rect x="602" y="495" width="493" height="123" rx="13" fill="#f0f0e9" stroke="#d9ddd5"/><text x="632" y="532" fill="#78847b" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">PRODUCT CATALOG</text>
+  <rect x="632" y="549" width="78" height="49" rx="8" fill="#d5ddd2"/><path d="M653 562h36v22h-36z" fill="#98aaa0"/><rect x="724" y="549" width="78" height="49" rx="8" fill="#d9d7c8"/><path d="M746 560h34v25h-34z" fill="#b8ad89"/><rect x="816" y="549" width="78" height="49" rx="8" fill="#d7d9d0"/><path d="M837 561h37v23h-37z" fill="#9da99c"/><rect x="908" y="549" width="78" height="49" rx="8" fill="#d8d1c8"/><path d="M930 561h34v23h-34z" fill="#b29a85"/>
+  <text x="105" y="704" fill="#7e8981" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">CLOUD SERVICES <tspan fill="#aab0a9">/</tspan> COMMERCE</text>
+  <text x="1095" y="704" fill="#628c87" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="end">06 — CLOUD</text>
+</svg>

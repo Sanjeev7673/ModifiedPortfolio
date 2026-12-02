@@ -1,0 +1,82 @@
+import { useState, type FormEvent } from 'react';
+import { motion, type Variants } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import { profile } from '../data/portfolio';
+import { moveMagneticTarget, resetMagneticTarget } from '../lib/magnetic';
+
+const formVariants: Variants = {
+  hidden: { opacity: 1, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, staggerChildren: 0.09, delayChildren: 0.08 } },
+};
+
+const fieldVariants: Variants = {
+  hidden: { opacity: 1, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } },
+};
+
+const footerLinks = [
+  ['home', 'Home'], ['about', 'About'], ['expertise', 'Expertise'],
+  ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact'],
+];
+
+export function Contact() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  }
+
+  function composeEmail(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get('name') ?? '').trim();
+    const email = String(formData.get('email') ?? '').trim();
+    const projectType = String(formData.get('projectType') ?? '').trim();
+    const message = String(formData.get('message') ?? '').trim();
+    const subject = encodeURIComponent(`${projectType || 'Portfolio enquiry'} from ${name}`);
+    const body = encodeURIComponent(`${message}\n\nProject type: ${projectType}\nFrom: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+  }
+
+  return (
+    <footer className="contact-section" id="contact">
+      <div className="contact-inner">
+        <div className="contact-main">
+          <div className="contact-copy">
+            <p className="contact-eyebrow"><span className="status-dot" /> COIMBATORE, INDIA <span>·</span> OPEN TO GOOD IDEAS</p>
+            <motion.h2 initial={{ opacity: 1, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>Need something built?<br /><em>Let&apos;s make it happen.</em></motion.h2>
+            <motion.p className="contact-intro" initial={{ opacity: 1, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.12, duration: 0.55 }}>Have an idea, project or opportunity? Let&apos;s connect and create something meaningful.</motion.p>
+            <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Let&apos;s talk <span><ArrowRight size={16} /></span></a>
+            <div className="contact-address-row">
+              <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15} /></a>
+              <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy email'}</button>
+            </div>
+          </div>
+
+          <motion.form className="contact-form" onSubmit={composeEmail} variants={formVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
+            <motion.p className="form-title" variants={fieldVariants}>TELL ME WHAT YOU&apos;RE THINKING <span>01 — 04</span></motion.p>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="project-type">Project type</label><select id="project-type" name="projectType" defaultValue=""><option value="" disabled>Select a project type</option><option>Web development</option><option>App development</option><option>Cloud / DevOps</option><option>AI application</option><option>Other</option></select></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required rows={3} placeholder="A few details about your idea..." /></motion.div>
+            <motion.button className="form-submit" type="submit" variants={fieldVariants}>Open email draft <ArrowUpRight size={15} /></motion.button>
+            <motion.p className="form-note" variants={fieldVariants}>Your email app opens with the message ready to send.</motion.p>
+          </motion.form>
+        </div>
+
+        <div className="footer-grid">
+          <div className="footer-group footer-work"><p>ELSEWHERE</p><a href={profile.github} target="_blank" rel="noreferrer"><Github size={14} /> GitHub <ArrowUpRight size={12} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={14} /> LinkedIn <ArrowUpRight size={12} /></a><a href={`mailto:${profile.email}`}><Mail size={14} /> Email <ArrowUpRight size={12} /></a></div>
+          <div className="footer-group"><p>NAVIGATE</p><div className="footer-nav">{footerLinks.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</div></div>
+          <div className="footer-status"><p>STUDYING</p><span>BE Computer Science &amp; Engineering</span><span>SNS College of Technology</span><span>Expected graduation · April 2028</span></div>
+        </div>
+        <div className="footer-bottom"><a className="footer-mark" href="#home">SK<span>.</span></a><span>© {new Date().getFullYear()} Sanjeev Kesavan</span><span>BUILT WITH CURIOSITY IN COIMBATORE</span><a href="#home">Back to top ↑</a></div>
+      </div>
+    </footer>
+  );
+}

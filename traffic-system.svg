@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="100" x2="1080" y2="800" gradientUnits="userSpaceOnUse"><stop stop-color="#262722"/><stop offset="1" stop-color="#151715"/></linearGradient>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M54 0H0V54" stroke="#dfe4d8" stroke-opacity=".05"/></pattern>
+    <linearGradient id="road" x1="310" y1="256" x2="960" y2="710" gradientUnits="userSpaceOnUse"><stop stop-color="#64645b"/><stop offset="1" stop-color="#3d403a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" fill="url(#grid)"/>
+  <path d="M0 94H1200" stroke="#fff" stroke-opacity=".12"/>
+  <rect x="42" y="33" width="31" height="31" rx="8" fill="#e4b66e"/><path d="M51 40h13v17H51z" stroke="#282820" stroke-width="2"/><circle cx="57.5" cy="44" r="1.7" fill="#282820"/><circle cx="57.5" cy="50" r="1.7" fill="#282820"/>
+  <text x="87" y="58" fill="#f0ede5" font-family="Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="2">TRAFFIC SYSTEM</text>
+  <text x="1004" y="58" fill="#9b9d91" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">CITY FLOW / LIVE MAP</text>
+  <rect x="67" y="131" width="1066" height="637" rx="17" fill="#1e211e" stroke="#fff" stroke-opacity=".12"/>
+  <rect x="90" y="155" width="1020" height="430" rx="12" fill="#292d28"/>
+  <path d="M148 491L340 342 490 410 635 247 782 318 1000 178" stroke="url(#road)" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 491L340 342 490 410 635 247 782 318 1000 178" stroke="#e9e4d5" stroke-opacity=".6" stroke-width="3" stroke-dasharray="12 16" stroke-linecap="round"/>
+  <path d="M261 585L385 450 467 483 598 386 726 431 898 328" stroke="#555a52" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M261 585L385 450 467 483 598 386 726 431 898 328" stroke="#e9e4d5" stroke-opacity=".5" stroke-width="2" stroke-dasharray="9 14"/>
+  <path d="M233 260L382 334 481 292M810 481l99 63 118-76" stroke="#596057" stroke-width="35" stroke-linecap="round"/>
+  <path d="M233 260L382 334 481 292M810 481l99 63 118-76" stroke="#e9e4d5" stroke-opacity=".4" stroke-width="2" stroke-dasharray="7 12"/>
+  <path d="M148 491L340 342 490 410 635 247" stroke="#d2b778" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+  <g><circle cx="340" cy="342" r="25" fill="#e4b66e" fill-opacity=".2"/><circle cx="340" cy="342" r="8" fill="#e4b66e"/><circle cx="635" cy="247" r="25" fill="#9dbc80" fill-opacity=".2"/><circle cx="635" cy="247" r="8" fill="#9dbc80"/><circle cx="782" cy="318" r="25" fill="#d07c66" fill-opacity=".2"/><circle cx="782" cy="318" r="8" fill="#d07c66"/></g>
+  <rect x="123" y="617" width="276" height="115" rx="10" fill="#292d28" stroke="#fff" stroke-opacity=".12"/><text x="148" y="650" fill="#959a8f" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">SIGNAL NETWORK</text><circle cx="151" cy="687" r="5" fill="#9dbc80"/><path d="M167 687h85" stroke="#d6dbd0" stroke-opacity=".66" stroke-width="7" stroke-linecap="round"/><circle cx="278" cy="687" r="5" fill="#e4b66e"/><path d="M294 687h70" stroke="#d6dbd0" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>
+  <rect x="422" y="617" width="328" height="115" rx="10" fill="#292d28" stroke="#fff" stroke-opacity=".12"/><text x="449" y="650" fill="#959a8f" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">ROAD MONITORING</text><path d="M449 699h62l29-20 33 14 29-34 40 14 34-22" stroke="#9dbc80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M449 709h258" stroke="#fff" stroke-opacity=".11"/>
+  <text x="92" y="821" fill="#a2a59a" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">SMART CITY <tspan fill="#62665e">/</tspan> TRAFFIC MONITORING</text>
+  <text x="1108" y="821" fill="#e4b66e" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="end">05 — FLOW</text>
+</svg>
