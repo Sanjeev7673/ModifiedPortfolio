@@ -15,8 +15,9 @@ export function Hero() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
+      if(document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
       setRoleIndex((current) => (current + 1) % roles.length);
-    }, 3200);
+    }, 4200);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -53,13 +54,13 @@ export function Hero() {
       <motion.div className="hero-wash" aria-hidden="true" initial={{ scaleX: reduceMotion ? 1 : 0.84 }} animate={{ scaleX: 1 }} transition={{ duration: reduceMotion ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }} />
       <div className="hero-copy">
         <motion.p className="hero-status" initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.12, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>
-          <span className="status-dot" /> COMPUTER SCIENCE &amp; ENGINEERING STUDENT
+          <span className="status-dot" /> COIMBATORE · BE CSE
         </motion.p>
         <h1 id="hero-title">
           <motion.span className="hero-heading-line" initial={{ opacity: 1, y: reduceMotion ? 0 : 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.24, duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}>Hello, I&apos;m</motion.span>
           <motion.span className="hero-heading-line hero-heading-second" initial={{ opacity: 1, y: reduceMotion ? 0 : 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.38, duration: reduceMotion ? 0 : 0.78, ease: [0.22, 1, 0.36, 1] }}>Sanjeev.</motion.span>
         </h1>
-        <div className="hero-role">
+        <span className="sr-only">{roles.join(", ")}</span><div className="hero-role">
           <span className="hero-role-prefix">I AM A</span>
           <motion.span
             className="role-ticket"
@@ -67,7 +68,7 @@ export function Hero() {
             initial={{ opacity: 1, y: reduceMotion ? 0 : 18, rotate: reduceMotion ? 0 : -2, scale: reduceMotion ? 1 : 0.98 }}
             animate={{ opacity: 1, y: 0, rotate: 0 }}
             transition={{ delay: reduceMotion ? 0 : 0.52, duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-            aria-live="polite"
+            aria-hidden="true"
           >
             <span className="ticket-loops" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></span>
             <strong>{roles[roleIndex]}</strong>
@@ -77,7 +78,7 @@ export function Hero() {
         <motion.p className="hero-introduction" initial={{ opacity: 1, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.72, duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}>
           {profile.introduction}
         </motion.p>
-        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>Building digital experiences through code, creativity and technology.</motion.p>
+        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>From interface to infrastructure.</motion.p>
         <div className="hero-actions">
           <motion.a className="pill-button pill-dark" href="#projects" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.98, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>See my work <span><ArrowRight size={16} /></span></motion.a>
           <motion.a className="pill-button pill-light" href="#contact" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.1, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>Let&apos;s talk <ArrowUpRight size={15} /></motion.a>

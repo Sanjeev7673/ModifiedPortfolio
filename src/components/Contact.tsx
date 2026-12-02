@@ -49,10 +49,10 @@ export function Contact() {
       <div className="contact-inner">
         <div className="contact-main">
           <div className="contact-copy">
-            <p className="contact-eyebrow"><span className="status-dot" /> COIMBATORE, INDIA <span>·</span> OPEN TO GOOD IDEAS</p>
+            <p className="contact-eyebrow"><span className="status-dot" /> COIMBATORE, INDIA <span>·</span> CONTACT</p>
             <motion.h2 initial={{ opacity: 1, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>Need something built?<br /><em>Let&apos;s build what&apos;s next.</em></motion.h2>
             <motion.p className="contact-intro" initial={{ opacity: 1, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.12, duration: 0.55 }}>Have an idea, project or opportunity? Let&apos;s connect and create something meaningful.</motion.p>
-            <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Let&apos;s talk <span><ArrowRight size={16} /></span></a>
+            <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Email me <span><ArrowRight size={16} /></span></a>
             <div className="contact-address-row">
               <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15} /></a>
               <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy email'}</button>

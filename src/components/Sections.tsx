@@ -35,7 +35,7 @@ export function About() {
             <div className="education-note"><span>EDUCATION</span><strong>BE Computer Science &amp; Engineering</strong><span>SNS College of Technology · CGPA 8.34 / 10</span><span>EXPECTED GRADUATION · APRIL 2028</span></div>
           </Reveal>
         </div>
-        <div className="about-bottomline"><span>BUILDING DIGITAL EXPERIENCES THROUGH CODE, CREATIVITY AND TECHNOLOGY.</span><a href="#expertise">EXPLORE MY EXPERTISE <ArrowDownRight size={14} /></a></div>
+        <div className="about-bottomline"><span>FROM INTERFACE TO INFRASTRUCTURE.</span><a href="#expertise">EXPLORE MY EXPERTISE <ArrowDownRight size={14} /></a></div>
       </div>
     </section>
   );
@@ -64,19 +64,19 @@ export function Projects() {
     <section className="projects-section paper-section" id="projects">
       <div className="section-shell">
         <Reveal className="section-kicker"><span>03</span> / SELECTED PROJECTS</Reveal>
-        <div className="projects-heading-row"><Reveal><h2 className="editorial-heading">A few things<br /><em>I&apos;ve been building.</em></h2></Reveal><Reveal className="projects-intro"><p>Projects across AI, applications, cloud and interactive experiences.</p><span>EXPLORE THE BUILDS <ArrowDownRight size={14} /></span></Reveal></div>
+        <div className="projects-heading-row"><Reveal><h2 className="editorial-heading">From blueprint<br /><em>to reality.</em></h2></Reveal><Reveal className="projects-intro"><p>Projects across AI, applications, cloud and interactive experiences.</p><span>EXPLORE THE BUILDS <ArrowDownRight size={14} /></span></Reveal></div>
         <div className="project-list">
           {projects.map((project, index) => (
             <Reveal key={project.number} className={`project-entry project-entry-${index + 1}`}>
-              <article className={`project-item ${expanded === project.title ? 'is-expanded' : ''}`}>
+              <article id={`project-${project.number}`} className={`project-item ${expanded === project.title ? 'is-expanded' : ''}`}>
                 <motion.button className="project-preview" type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} onPointerMove={movePreview} onPointerLeave={resetPreview} initial={{ clipPath: 'inset(0% 0% 0% 0%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>
                   <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading="eager" decoding="async" />
-                  <span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
+                  <span className="concept-label">{__PROJECT_PREVIEW_IMAGES__[project.number] ? "Project visual" : "Concept illustration"}</span><span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
                 </motion.button>
                 <div className="project-meta"><span>{project.category}</span><motion.span initial={{ opacity: 1, y: 7, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.42 }}>{project.number} / 06</motion.span></div>
                 <div className="project-title-line"><h3>{project.title}</h3><button type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>{expanded === project.title ? 'CLOSE DETAILS' : 'VIEW DETAILS'} <ArrowUpRight size={14} /></button></div>
                 {expanded === project.title && <div id={`project-detail-${project.number}`} className="project-detail">
-                    <p>{project.description}</p>
+                    <h4>Project overview</h4><p>{project.description}</p><h4>Technology stack</h4>
                     <div className="project-tech">{project.technologies.length ? project.technologies.map((technology) => <span key={technology}>{technology}</span>) : <span>Technologies not specified</span>}</div>
                     {project.href && <a className="verified-repo" href={project.href} target="_blank" rel="noreferrer"><Github size={15} /> VIEW VERIFIED GITHUB REPOSITORY <ArrowUpRight size={13} /></a>}
                   </div>}
@@ -130,8 +130,8 @@ export function Experience() {
       <div className="section-shell">
         <Reveal className="section-kicker"><span>04</span> / EXPERIENCE &amp; EDUCATION</Reveal>
         <Reveal><h2 className="editorial-heading timeline-heading">Built through<br /><em>experience.</em></h2></Reveal>
-        <div className="timeline-list">
-          {experience.map((item, index) => <Reveal key={`${item.period}-${item.role}`} className={`timeline-reveal timeline-item-${index + 1}`}><article className="timeline-row"><p className="timeline-year">{item.year}</p><div className="timeline-body"><p className="timeline-period">{item.period}</p><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><span className="timeline-count">{String(index + 1).padStart(2, '0')}</span><span className="timeline-progress-rule" aria-hidden="true" /></article></Reveal>)}
+        <div className="timeline-list capability-progression">
+          {[...experience].reverse().map((item, index) => <Reveal key={`${item.period}-${item.role}`} className={`timeline-reveal timeline-item-${index + 1}`}><article className="timeline-row"><p className="timeline-year">{item.year}</p><div className="timeline-body"><p className="timeline-period">{item.period}</p><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><span className="timeline-count">{String(index + 1).padStart(2, '0')}</span><span className="timeline-progress-rule" aria-hidden="true" /></article></Reveal>)}
         </div>
       </div>
     </section>
@@ -146,7 +146,7 @@ export function Achievements() {
         <Reveal className="section-kicker"><span>05</span> / RECOGNITION &amp; LEARNING</Reveal>
         <div className="recognition-grid">
           <div className="recognition-column"><Reveal><h2 className="editorial-heading">Wins &amp;<br /><em>milestones.</em></h2></Reveal><div className="recognition-list">{achievements.map((item, index) => <Reveal key={item}><p className="recognition-row"><span>0{index + 1}</span>{item}</p></Reveal>)}</div></div>
-          <div className="recognition-column certification-column"><Reveal><h2 className="editorial-heading">Learning<br /><em>in progress.</em></h2></Reveal><div className="recognition-list">{certifications.map((item, index) => <Reveal key={item}><p className="recognition-row"><span>0{index + 1}</span>{item}</p></Reveal>)}<Reveal><p className="recognition-row certification-progress"><span>06</span>AWS Cloud Practitioner <i>IN PROGRESS</i></p></Reveal></div></div>
+          <div className="recognition-column certification-column"><Reveal><h2 className="editorial-heading">Learning<br /><em>in progress.</em></h2></Reveal><table className="credential-ledger"><thead><tr><th>Issuer</th><th>Credential</th></tr></thead><tbody>{certifications.map(item=><tr key={item}><td>{item.startsWith("Oracle")?"Oracle":item.startsWith("Azure")?"Microsoft":"Databricks"}</td><td>{item}</td></tr>)}</tbody></table><p>AWS Cloud Practitioner — in progress</p></div>
         </div>
       </div>
     </section>

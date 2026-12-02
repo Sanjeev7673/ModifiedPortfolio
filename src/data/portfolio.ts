@@ -5,7 +5,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/sanjeevkesavan/',
   location: 'Coimbatore, India',
   introduction:
-    "I'm a Computer Science and Engineering student passionate about building scalable software applications, exploring cloud technologies and integrating AI into practical digital solutions.",
+    "I build web and mobile applications, explore cloud delivery, and apply AI to practical software problems.",
 };
 
 export const roles = [
@@ -20,31 +20,31 @@ export const doorSkills = [
     title: 'Web Development',
     theme: 'web',
     description: 'Building responsive web experiences from interface to API.',
-    skills: ['React.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Python', 'FastAPI', 'Node.js', 'REST APIs', 'SQL'],
+    skills: ['React.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
   },
   {
     title: 'App Development',
     theme: 'app',
     description: 'Exploring mobile applications and connected digital products.',
-    skills: ['Flutter', 'Firebase', 'Python', 'REST APIs'],
+    skills: ['Flutter', 'FlutterFlow', 'Firebase'],
   },
   {
-    title: 'Cloud Computing',
+    title: 'Cloud Engineering',
     theme: 'cloud',
     description: 'Learning cloud platforms and the systems behind reliable apps.',
-    skills: ['Cloud Computing', 'Google Cloud', 'Firebase', 'Vercel'],
+    skills: ['Google Cloud', 'Firebase', 'AWS fundamentals'],
   },
   {
-    title: 'DevOps Engineering',
+    title: 'DevOps',
     theme: 'devops',
     description: 'Building foundations in version control, delivery and automation.',
-    skills: ['Git', 'GitHub', 'CI/CD fundamentals'],
+    skills: ['Git', 'GitHub', 'CI/CD fundamentals', 'Vercel'],
   },
   {
-    title: 'AI & Machine Learning',
+    title: 'Artificial Intelligence',
     theme: 'ai',
     description: 'Bringing AI and computer vision into practical applications.',
-    skills: ['Gemini API', 'Generative AI', 'TensorFlow Lite', 'MediaPipe', 'OpenCV'],
+    skills: ['Gemini API', 'TensorFlow Lite', 'MediaPipe', 'OpenCV', 'Python'],
   },
 ];
 
