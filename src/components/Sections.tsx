@@ -1,3 +1,4 @@
+import { ProjectMotion } from './ProjectMotion';
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { gsap } from 'gsap';
@@ -71,7 +72,7 @@ export function Projects() {
               <article id={`project-${project.number}`} className={`project-item ${expanded === project.title ? 'is-expanded' : ''}`}>
                 <motion.button className="project-preview" type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} onPointerMove={movePreview} onPointerLeave={resetPreview} initial={{ clipPath: 'inset(0% 0% 0% 0%)' }} whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>
                   <img src={__PROJECT_PREVIEW_IMAGES__[project.number] ? project.image : project.fallbackImage} alt={`${project.title} ${project.category.toLowerCase()} preview`} loading="eager" decoding="async" />
-                  <span className="concept-label">{__PROJECT_PREVIEW_IMAGES__[project.number] ? "Project visual" : "Concept illustration"}</span><span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
+                  <ProjectMotion theme={project.theme}/><span className="concept-label">{__PROJECT_PREVIEW_IMAGES__[project.number] ? "Project visual" : "Concept illustration"}</span><span className="preview-open">{expanded === project.title ? <X size={17} /> : <ArrowUpRight size={17} />}</span>
                 </motion.button>
                 <div className="project-meta"><span>{project.category}</span><motion.span initial={{ opacity: 1, y: 7, scale: 0.94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.42 }}>{project.number} / 06</motion.span></div>
                 <div className="project-title-line"><h3>{project.title}</h3><button type="button" onClick={() => setExpanded(expanded === project.title ? null : project.title)} aria-expanded={expanded === project.title} aria-controls={`project-detail-${project.number}`}>{expanded === project.title ? 'CLOSE DETAILS' : 'VIEW DETAILS'} <ArrowUpRight size={14} /></button></div>
