@@ -345,3 +345,10 @@ body, .site-header .menu-trigger, .local-clock, .menu-overlay, .hero, .paper-sec
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* Keep foreground and background changes synchronized; splash is an outline, not a tint. */
+:root[data-theme="night"]{--ink:#f4f0e9;--ink-soft:#d0c9bf;--muted:#c3bcb1;--rule:#5e5951}
+:root[data-theme="night"] .hero h1 span{color:#f4f0e9}
+:root[data-theme="night"] .hero-heading-second{color:#d4ccc0}
+:root[data-theme="night"] .hero-introduction,:root[data-theme="night"] .hero-support,:root[data-theme="night"] .hero-status,:root[data-theme="night"] .hero-scroll,:root[data-theme="night"] .project-copy,:root[data-theme="night"] .project-copy p,:root[data-theme="night"] .project-tech span{color:#ded8ce}
+.theme-splash,.theme-splash.is-night{background:none;mix-blend-mode:normal}
+body,.site-header .menu-trigger,.local-clock,.menu-overlay,.hero,.paper-section,.portrait-placeholder,.door-frame,.door-backdrop,.project-preview,.floating-contact{transition-duration:0s}

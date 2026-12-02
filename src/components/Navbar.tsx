@@ -40,7 +40,7 @@ function getLocalTime() {
 
 function createPendulumTween(pendulum: HTMLSpanElement) {
   return gsap.to(pendulum, {
-    rotation: 5,
+    rotation: 1.5,
     duration: 2.8,
     repeat: -1,
     yoyo: true,
@@ -141,6 +141,7 @@ export function Navbar() {
     const path = `M 22 0 C ${controlOneX} ${viewHeight * 0.34}, ${controlTwoX} ${viewHeight * 0.72 + pullY * 0.46}, ${22 + pullX} ${viewHeight + pullY}`;
     ropePath.setAttribute('d', path);
     ropeShadow.setAttribute('d', path);
+    ropeSvg.querySelectorAll('.rope-twist').forEach(strand => strand.setAttribute('d', path));
   }
 
   function finishRopeDrag(didDrag: boolean) {
@@ -152,27 +153,30 @@ export function Navbar() {
     const baseTheme = dragBaseThemeRef.current;
     const previewTheme = baseTheme === 'paper' ? 'night' : 'paper';
     if (didDrag && drag && splashProgressRef.current > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const returnMotion = { progress: splashProgressRef.current };
+      const returnMotion = { progress: 1 };
+      const initialSplash = splashProgressRef.current;
+      const committedTheme = initialSplash >= 0.45 ? previewTheme : baseTheme;
+      setTheme(committedTheme);
       gsap.to(returnMotion, {
         progress: 0,
         duration: 0.72,
         ease: 'power2.inOut',
         onUpdate: () => {
           const progress = gsap.utils.clamp(0, 1, returnMotion.progress);
-          setTheme(progress > 0.94 ? previewTheme : baseTheme);
+          
           drawRope(drag.deltaX * progress, drag.deltaY * progress);
-          if (pendulumRef.current) gsap.set(pendulumRef.current, { x: drag.deltaX * progress, y: drag.deltaY * progress, rotation: drag.deltaX * progress * 0.55 });
-          updateSplash(progress, drag.x + drag.deltaX * progress, drag.y + drag.deltaY * progress, previewTheme);
+          if (pendulumRef.current) gsap.set(pendulumRef.current, { x: drag.deltaX * progress, y: drag.deltaY * progress, rotation: drag.deltaX * progress * 0.15 });
+          updateSplash(initialSplash * progress, drag.x + drag.deltaX * progress, drag.y + drag.deltaY * progress, previewTheme);
         },
         onComplete: () => {
-          setTheme(baseTheme);
+          setTheme(committedTheme);
           drawRope(0, 0);
           if (pendulumRef.current) gsap.set(pendulumRef.current, { x: 0, y: 0, rotation: 0 });
           updateSplash(0, drag.x, drag.y, baseTheme);
         },
       });
     } else {
-      if (didDrag) setTheme(baseTheme);
+      if (didDrag) setTheme(drag && drag.deltaY > 48 ? previewTheme : baseTheme);
       drawRope(0, 0);
       if (pendulumRef.current) gsap.set(pendulumRef.current, { x: 0, y: 0, rotation: 0 });
       updateSplash(0, drag?.x ?? 0, drag?.y ?? 0, baseTheme);
@@ -225,15 +229,15 @@ export function Navbar() {
 
     didDragRef.current = true;
     setDragging(true);
-    drag.deltaX = gsap.utils.clamp(-115, 115, deltaX);
-    drag.deltaY = gsap.utils.clamp(-28, 230, deltaY);
+    drag.deltaX = gsap.utils.clamp(-8, 8, deltaX * 0.12);
+    drag.deltaY = gsap.utils.clamp(0, 105, deltaY);
     drawRope(drag.deltaX, drag.deltaY);
-    gsap.set(pendulum, { x: drag.deltaX, y: drag.deltaY, rotation: gsap.utils.clamp(-22, 22, drag.deltaX * 0.55) });
+    gsap.set(pendulum, { x: drag.deltaX, y: drag.deltaY, rotation: gsap.utils.clamp(-2, 2, drag.deltaX * 0.15) });
 
-    const progress = gsap.utils.clamp(0, 1, Math.max(0, drag.deltaY - 16) / 214);
+    const progress = gsap.utils.clamp(0, 1, Math.max(0, drag.deltaY - 8) / 90);
     const previewTheme = dragBaseThemeRef.current === 'paper' ? 'night' : 'paper';
     updateSplash(progress, event.clientX, event.clientY, previewTheme);
-    setTheme(progress > 0.94 ? previewTheme : dragBaseThemeRef.current);
+    
   }
 
   function handleRopeClick() {
@@ -262,9 +266,9 @@ export function Navbar() {
         <button
           className={`hanging-cord ${scrolled ? 'is-scrolled' : ''} ${dragging ? 'is-dragging' : ''}`}
           type="button"
-          aria-label={`Theme is ${theme === 'paper' ? 'paper' : 'charcoal'}. Drag down for charcoal or up for paper; click to toggle.`}
+          aria-label={`Theme is ${theme === 'paper' ? 'paper' : 'charcoal'}. Pull down or click to toggle.`}
           aria-pressed={theme === 'night'}
-          title="Drag down for charcoal, up for paper; click to toggle"
+          title="Pull down or click to toggle"
           onPointerDown={handleRopePointerDown}
           onPointerMove={handleRopePointerMove}
           onPointerUp={() => finishRopeDrag(didDragRef.current)}
