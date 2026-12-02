@@ -352,3 +352,9 @@ body, .site-header .menu-trigger, .local-clock, .menu-overlay, .hero, .paper-sec
 :root[data-theme="night"] .hero-introduction,:root[data-theme="night"] .hero-support,:root[data-theme="night"] .hero-status,:root[data-theme="night"] .hero-scroll,:root[data-theme="night"] .project-copy,:root[data-theme="night"] .project-copy p,:root[data-theme="night"] .project-tech span{color:#ded8ce}
 .theme-splash,.theme-splash.is-night{background:none;mix-blend-mode:normal}
 body,.site-header .menu-trigger,.local-clock,.menu-overlay,.hero,.paper-section,.portrait-placeholder,.door-frame,.door-backdrop,.project-preview,.floating-contact{transition-duration:0s}
+
+.hanging-cord.is-scrolled:not(:hover):not(:focus-visible):not(.is-dragging){height:clamp(380px,44vh,500px);opacity:1}
+.door-journey{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--paper);overflow:auto;padding:24px;color:var(--ink)}
+.door-journey-room{width:min(900px,100%);min-height:min(65vh,600px);display:flex;flex-direction:column;justify-content:center;gap:32px;padding:clamp(24px,6vw,80px);border:1px solid var(--rule);background:var(--paper-light);border-radius:160px 160px 12px 12px;box-shadow:0 25px 90px #0002}
+.door-journey-back{align-self:flex-start;border:1px solid var(--rule);border-radius:30px;background:var(--paper);color:var(--ink);padding:12px 20px;cursor:pointer}
+.door-journey .door-detail-panel{display:flex;flex-direction:column;gap:24px;color:var(--ink);margin:0}.door-journey .door-detail-panel h3{font-size:clamp(32px,6vw,72px);line-height:1.05}

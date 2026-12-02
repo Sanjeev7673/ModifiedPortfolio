@@ -160,9 +160,9 @@ export function Navbar() {
       gsap.to(returnMotion, {
         progress: 0,
         duration: 0.72,
-        ease: 'power2.inOut',
+        ease: 'elastic.out(1, 0.65)',
         onUpdate: () => {
-          const progress = gsap.utils.clamp(0, 1, returnMotion.progress);
+          const progress = returnMotion.progress;
           
           drawRope(drag.deltaX * progress, drag.deltaY * progress);
           if (pendulumRef.current) gsap.set(pendulumRef.current, { x: drag.deltaX * progress, y: drag.deltaY * progress, rotation: drag.deltaX * progress * 0.15 });
@@ -176,7 +176,7 @@ export function Navbar() {
         },
       });
     } else {
-      if (didDrag) setTheme(drag && drag.deltaY > 48 ? previewTheme : baseTheme);
+      if (didDrag) setTheme(drag && Math.hypot(drag.deltaX, drag.deltaY) > 53 ? previewTheme : baseTheme);
       drawRope(0, 0);
       if (pendulumRef.current) gsap.set(pendulumRef.current, { x: 0, y: 0, rotation: 0 });
       updateSplash(0, drag?.x ?? 0, drag?.y ?? 0, baseTheme);
@@ -229,12 +229,12 @@ export function Navbar() {
 
     didDragRef.current = true;
     setDragging(true);
-    drag.deltaX = gsap.utils.clamp(-8, 8, deltaX * 0.12);
-    drag.deltaY = gsap.utils.clamp(0, 105, deltaY);
+    drag.deltaX = gsap.utils.clamp(-Math.min(280, drag.left), Math.min(280, window.innerWidth - drag.left - drag.width), deltaX);
+    drag.deltaY = gsap.utils.clamp(-Math.min(140, drag.height * .4), 180, deltaY);
     drawRope(drag.deltaX, drag.deltaY);
     gsap.set(pendulum, { x: drag.deltaX, y: drag.deltaY, rotation: gsap.utils.clamp(-2, 2, drag.deltaX * 0.15) });
 
-    const progress = gsap.utils.clamp(0, 1, Math.max(0, drag.deltaY - 8) / 90);
+    const progress = gsap.utils.clamp(0, 1, Math.max(0, Math.hypot(drag.deltaX, drag.deltaY) - 8) / 100);
     const previewTheme = dragBaseThemeRef.current === 'paper' ? 'night' : 'paper';
     updateSplash(progress, event.clientX, event.clientY, previewTheme);
     
@@ -266,7 +266,7 @@ export function Navbar() {
         <button
           className={`hanging-cord ${scrolled ? 'is-scrolled' : ''} ${dragging ? 'is-dragging' : ''}`}
           type="button"
-          aria-label={`Theme is ${theme === 'paper' ? 'paper' : 'charcoal'}. Pull down or click to toggle.`}
+          aria-label={`Theme is ${theme === 'paper' ? 'paper' : 'charcoal'}. Pull in any direction or click to toggle.`}
           aria-pressed={theme === 'night'}
           title="Pull down or click to toggle"
           onPointerDown={handleRopePointerDown}
