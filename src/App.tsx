@@ -1,3 +1,4 @@
+import { CinematicIntro } from './components/CinematicIntro';
 import { MotionConfig } from 'framer-motion';
 import { Contact } from './components/Contact';
 import { Hero } from './components/Hero';
@@ -8,6 +9,7 @@ import { DoorExperience } from './components/DoorExperience';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      <CinematicIntro />
       <Navbar />
       <main>
         <Hero />
