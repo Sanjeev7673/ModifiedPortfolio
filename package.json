@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/curate-dist.mjs",
     "preview": "vite preview",
     "prebuild": "unzip -o public/credential-assets.zip -d /tmp/portfolio-credentials && mkdir -p public/credentials && find /tmp/portfolio-credentials -type f -name '*.webp' -exec cp {} public/credentials/ \\;"
   },

@@ -128,7 +128,7 @@ export const experience = [
   { year: '2026', period: 'FEBRUARY — JULY 2026', role: 'DevOps Intern', company: 'ORVIONAR' },
   { year: '2025', period: 'DECEMBER 2025 — FEBRUARY 2026', role: 'AI-Integrated Cloud Computing Intern', company: 'Edutantr · Bangalore' },
   { year: '2025', period: 'AUGUST — NOVEMBER 2025', role: 'Cloud Developer Intern', company: 'Edutantr · Bangalore' },
-  { year: '2025', period: '2025', role: 'Frontend Developer Intern', company: 'Shlok Labs' },
+  { year: '2025', period: '2 — 22 JULY 2025', role: 'Web Development Intern', company: 'Shlok Labs' },
   { year: '2024', period: '2024', role: 'Full Stack Developer Intern', company: 'Techsnapie Solutions' },
 ];
 
