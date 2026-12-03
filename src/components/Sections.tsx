@@ -92,4 +92,4 @@ export function Experience() {
 }
 
 
-export { Achievements } from './DryingLine';
+export { Achievements } from './RecognitionMuseum';

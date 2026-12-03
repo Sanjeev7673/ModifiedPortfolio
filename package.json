@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/curate-dist.mjs",
     "preview": "vite preview",
-    "prebuild": "unzip -o public/credential-assets.zip -d /tmp/portfolio-credentials && mkdir -p public/credentials && find /tmp/portfolio-credentials -type f -name '*.webp' -exec cp {} public/credentials/ \\; && node scripts/fetch-badges.mjs && node scripts/render-certificates.mjs"
+    "prebuild": "unzip -o public/credential-assets.zip -d /tmp/portfolio-credentials && mkdir -p public/credentials && find /tmp/portfolio-credentials -type f -name '*.webp' -exec cp {} public/credentials/ \\; && node scripts/render-certificates.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.23.0",
