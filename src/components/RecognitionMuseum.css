@@ -33,3 +33,5 @@
 
 /* Shuffle intro uses the real certificate artwork and preserves its aspect ratio. */
 .cascade .orbit-skip{min-height:44px;display:block;margin-inline:auto}.cascade .orbit-skip[hidden]{display:none}.cascade .orbit-sheet{will-change:transform}.cascade .orbit-sheet[data-focused=true] .museum-art{transform-origin:center}
+
+.cascade .orbit-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cascade .orbit-stage:active,.cascade .orbit-stage:active .orbit-sheet{cursor:grabbing}.cascade .orbit-sheet{touch-action:pan-y;user-select:none;-webkit-user-select:none}.cascade .orbit-sheet img{-webkit-user-drag:none;pointer-events:none}.cascade-swipe-hint{text-align:center;font:11px var(--mono);color:var(--ink-soft);margin:0 0 12px}
