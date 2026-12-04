@@ -427,3 +427,12 @@ html{scroll-padding-top:100px}main section[id],#contact,article[id]{scroll-margi
 
 /* Readability refinements, existing template retained */
 :root[data-theme=paper]{--muted:#615e57;--accent:#745a3b;--ui-border:#807b72}:root[data-theme=night]{--ui-border:#7d776d}input,textarea,select{border-color:var(--ui-border,#807b72)!important}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:3px}.section-kicker{font-size:12px!important}.timeline-year{font-size:clamp(48px,7vw,88px)!important}
+/* Portfolio-wide typography system, based on The Cascade editorial heading. */
+:root{--display-font:"Manrope",sans-serif;--editorial-muted:#858078;font-family:var(--display-font)}
+:root[data-theme="night"]{--editorial-muted:#aaa49a}
+body,#root,button,input,textarea,select{font-family:var(--display-font)}
+#root h1,#root h2,#root h3,#root h4{font-family:var(--display-font);font-style:normal;letter-spacing:-.045em;font-weight:600}
+#root .editorial-heading,#root .hero h1,#root .contact-copy h2,#root .doors-intro h2{font-family:var(--display-font);font-weight:600;letter-spacing:-.045em;line-height:1.04}
+#root .editorial-heading em,#root .contact-copy h2 em,#root .doors-intro h2 em,#root .hero-heading-second{font-style:normal;color:var(--editorial-muted)}
+#root .section-kicker,#root .museum-meta,#root .hero-status,#root .hero-role-prefix,#root .portrait-caption,#root .portrait-side-note,#root .hero-scroll,#root .hero-bottomline,#root .drawer-index,#root .viewer-counter,#root .museum-controls button,#root .museum-details a,#root .cascade-chapters button,#root .cascade-swipe-hint,#root .universe-motion-control button{font-family:var(--mono);font-weight:400}
+#root .museum-intro p,#root .universe-intro p,#root .museum-details p{font-family:var(--display-font);font-weight:400;letter-spacing:-.015em}
