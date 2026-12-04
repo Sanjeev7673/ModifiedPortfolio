@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight } from 'lucide-react';
-import { Globe, GitHubPanel } from './PortfolioTools';
+import { Globe } from './PortfolioTools';
 import { experience, profile } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -86,7 +86,7 @@ export function Experience() {
         <Reveal><h2 className="editorial-heading timeline-heading">Built through<br /><em>experience.</em></h2></Reveal>
         <div className="timeline-list capability-progression">
           {[...experience].reverse().map((item, index) => <Reveal key={`${item.period}-${item.role}`} className={`timeline-reveal timeline-item-${index + 1}`}><article className="timeline-row"><p className="timeline-year">{item.year}</p><div className="timeline-body"><p className="timeline-period">{item.period}</p><h3>{item.role}</h3><p className="timeline-company">{item.company}</p></div><span className="timeline-count">{String(index + 1).padStart(2, '0')}</span><span className="timeline-progress-rule" aria-hidden="true" /></article></Reveal>)}
-        </div><GitHubPanel/>
+        </div>
       </div>
     </section>
   );
