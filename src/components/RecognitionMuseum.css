@@ -12,3 +12,5 @@
 .orbit-loading{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px;font-size:13px;color:var(--ink)}.orbit-loading progress{width:100px;accent-color:var(--accent)}.museum-viewport{touch-action:pan-x pan-y}.museum-viewport[data-zoomed=true]{overscroll-behavior:contain}
 
 .museum-zoom-content{position:relative;min-height:120px}.orbit-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.museum-zoom-content .museum-art{position:relative}.museum-viewport{touch-action:pan-x pan-y}
+
+.museum-viewport{touch-action:none}.museum-zoom-content .orbit-placeholder{opacity:1;transition:opacity .25s;z-index:1}.museum-zoom-content[data-loaded=true] .orbit-placeholder{opacity:0}.museum-zoom-content[data-loaded=false] .museum-base{opacity:0}.museum-zoom-content[data-loaded=true] .museum-base{opacity:1;transition:opacity .25s}@media(prefers-reduced-motion:reduce){.museum-zoom-content img{transition:none!important}}
