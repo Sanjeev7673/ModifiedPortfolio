@@ -44,3 +44,20 @@
 
 /* Featured artwork light sweep without changing image dimensions. */
 .cascade .orbit-sheet[data-featured=true][data-focused=true] .cascade-levitation::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,#fff5 49%,transparent 60%);background-size:280% 100%;animation:cascade-cinematic-sweep 6s ease-in-out infinite;animation-play-state:paused}.cascade .orbit-stage[data-floating=true] .orbit-sheet[data-featured=true][data-focused=true] .cascade-levitation::after{animation-play-state:running}.cascade .orbit-stage[data-floating=false] .cascade-magic-spark,.cascade .orbit-stage[data-floating=false] .cascade-magic-orbit,.cascade .orbit-stage[data-floating=false] .cascade-magic-flare{animation-play-state:paused}@keyframes cascade-cinematic-sweep{0%,35%{background-position:100% 0}65%,100%{background-position:-100% 0}}@media(prefers-reduced-motion:reduce){.cascade .cascade-levitation::after{animation:none!important;display:none}}
+
+/* Editorial certificate viewer — shared portfolio typography and theme tokens. */
+.cascade .museum-dialog{font-family:inherit;background:var(--paper-light);color:var(--ink);border:1px solid var(--rule);border-radius:18px;padding:0;width:min(1060px,94vw);max-height:92dvh;box-shadow:0 24px 90px #0004;scrollbar-width:thin;scrollbar-color:var(--rule) var(--paper-light)}
+.cascade .museum-dialog::backdrop{background:#171612a6;backdrop-filter:blur(7px)}
+.cascade .museum-controls{position:sticky;top:0;z-index:5;background:var(--paper-light);padding:16px 24px;border-bottom:1px solid var(--rule);gap:6px;align-items:center}
+.cascade .museum-controls button,.cascade .museum-details button{font-family:var(--mono);font-size:12px;letter-spacing:-.02em;border:1px solid var(--rule);border-radius:9px;background:var(--paper);color:var(--ink);padding:8px 13px;transition:background .2s,color .2s,border-color .2s;min-height:44px}
+.cascade .museum-controls button:hover:not(:disabled),.cascade .museum-details button:hover{background:var(--paper-dark);border-color:var(--accent)}
+.cascade .museum-controls button:last-child{margin-left:auto;background:var(--ink);color:var(--paper-light);border-color:var(--ink)}
+.cascade .museum-controls button:last-child:hover{background:var(--ink-soft);color:var(--paper-light)}
+.cascade .museum-viewport{margin:20px 24px 0;padding:16px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;scrollbar-width:thin;scrollbar-color:var(--rule) var(--paper)}
+.cascade .museum-details{padding:26px 32px 32px;color:var(--ink-soft);font-size:14px;line-height:1.65}
+.cascade .museum-details .museum-meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft);text-transform:uppercase}
+.cascade .museum-details h3{font-family:inherit;font-weight:600;letter-spacing:-.045em;line-height:1.16;font-size:clamp(22px,3vw,34px);color:var(--ink);margin:12px 0 18px}
+.cascade .museum-details p{margin:6px 0}.cascade .museum-details a{font-family:var(--mono);font-size:12px;text-underline-offset:4px;color:var(--ink);border-top:1px solid var(--rule);margin-top:16px}
+.cascade .museum-dialog:fullscreen{border-radius:0;width:100%;max-width:none;max-height:none}
+@media(max-width:600px){.cascade .museum-dialog{width:96vw;max-height:94dvh;border-radius:12px}.cascade .museum-controls{padding:10px;gap:5px}.cascade .museum-controls button{padding:6px 9px;font-size:11px}.cascade .museum-viewport{margin:12px 10px 0;padding:8px}.cascade .museum-details{padding:18px 16px 24px}}
+@media(prefers-reduced-motion:reduce){.cascade .museum-controls button,.cascade .museum-details button{transition:none}}
