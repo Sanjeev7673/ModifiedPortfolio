@@ -5,6 +5,9 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { profile, roles } from '../data/portfolio';
 import { moveMagneticTarget, resetMagneticTarget } from '../lib/magnetic';
 
+const dateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'});
+const timeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function LocalClock(){const [now,setNow]=useState(()=>new Date());useEffect(()=>{const update=()=>setNow(new Date());const timer=window.setInterval(update,1000);document.addEventListener('visibilitychange',update);return()=>{window.clearInterval(timer);document.removeEventListener('visibilitychange',update)}},[]);return <time className="hero-local-clock" dateTime={now.toISOString()} aria-label="Current date and time in Coimbatore"><span>{dateFormat.format(now).toUpperCase()}</span><span>{timeFormat.format(now)} IST</span></time>}
 export function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [introSettled, setIntroSettled] = useState(false);
@@ -107,7 +110,7 @@ export function Hero() {
         <span className="portrait-side-note">DIGITAL BUILDER <i>—</i> ALWAYS LEARNING</span>
       </motion.div>
 
-      <div className="hero-bottomline"><span>FULL STACK · CLOUD · DEVOPS · AI</span><span>01 <i /> 06</span></div>
+      <div className="hero-bottomline"><span>FULL STACK · CLOUD · DEVOPS · AI</span><LocalClock/><span>01 <i /> 06</span></div>
     </section>
   );
 }
