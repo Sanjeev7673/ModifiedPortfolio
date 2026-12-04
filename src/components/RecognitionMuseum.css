@@ -35,3 +35,6 @@
 .cascade .orbit-skip{min-height:44px;display:block;margin-inline:auto}.cascade .orbit-skip[hidden]{display:none}.cascade .orbit-sheet{will-change:transform}.cascade .orbit-sheet[data-focused=true] .museum-art{transform-origin:center}
 
 .cascade .orbit-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.cascade .orbit-stage:active,.cascade .orbit-stage:active .orbit-sheet{cursor:grabbing}.cascade .orbit-sheet{touch-action:pan-y;user-select:none;-webkit-user-select:none}.cascade .orbit-sheet img{-webkit-user-drag:none;pointer-events:none}.cascade-swipe-hint{text-align:center;font:11px var(--mono);color:var(--ink-soft);margin:0 0 12px}
+
+/* Five-sheet symmetrical showcase, with chapter-local visual wrap at both ends. */
+.cascade .orbit-sheet[data-slot="-2"],.cascade .orbit-sheet[data-slot="2"]{filter:saturate(.65);opacity:1}.cascade .orbit-sheet[data-slot="-1"],.cascade .orbit-sheet[data-slot="1"]{filter:saturate(.85)}.cascade .orbit-sheet[data-focused=true]{filter:none}.cascade .orbit-stage{height:clamp(310px,43vw,520px)}@media(max-width:600px){.cascade .orbit-sheet .museum-base{max-width:49vw;max-height:180px}.cascade .orbit-stage{height:300px}}
