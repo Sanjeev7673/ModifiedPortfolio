@@ -1,0 +1,26 @@
+name: Portfolio audit
+on:
+  push:
+    branches: [review/final-audit-rectifications]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Lighthouse
+        if: always()
+        run: |
+          npm run build
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          npx --yes wait-on@8.0.3 http://127.0.0.1:4173
+          npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse.json
+          node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.categories))console.log(k,v.score)"
