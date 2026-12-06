@@ -21,14 +21,17 @@ const footerLinks = [
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const [copyError,setCopyError]=useState(false);
 
   async function copyEmail() {
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setCopyError(true);
     }
   }
 
@@ -43,13 +46,15 @@ export function Contact() {
     setFeedback(null);
     if(!endpoint){setFeedback({ok:false,text:'Direct messaging is not configured yet. Please use Email me.'});return;}
     setSending(true);
+    const controller=new AbortController();
+    const timer=window.setTimeout(()=>controller.abort(),20000);
     try{
-      const response=await fetch(endpoint,{method:'POST',signal:AbortSignal.timeout(20000),body:data,headers:{Accept:'application/json'}});
+      const response=await fetch(endpoint,{method:'POST',signal:controller.signal,body:data,headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('Submission failed');
       form.reset();
       setFeedback({ok:true,text:'Message submitted successfully. Thank you for reaching out!'});
     }catch{setFeedback({ok:false,text:'Could not send your message. Please try again or use Email me.'});}
-    finally{setSending(false);}
+    finally{window.clearTimeout(timer);setSending(false);}
   }
 
   return (
@@ -63,7 +68,7 @@ export function Contact() {
             <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Email me <span><ArrowRight size={16} /></span></a>
             <div className="contact-address-row">
               <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15} /></a>
-              <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy email'}</button>
+              <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : copyError ? 'Copy failed — select email manually' : 'Copy email'}</button>
             </div>
           </div>
 
