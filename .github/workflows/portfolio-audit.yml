@@ -25,3 +25,4 @@ jobs:
           npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse.json
           node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.categories))console.log(k,v.score)"
           node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.audits)){if(v.score!==null&&v.score<1)console.log(k, v.score, v.displayValue||'', JSON.stringify(v.details?.items?.slice(0,5)||[]).slice(0,1800))}"
+          node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.audits))if(/lcp|largest-contentful|network-requests|image-delivery/.test(k))console.log(k,JSON.stringify(v.details||{}).slice(0,8000))"
