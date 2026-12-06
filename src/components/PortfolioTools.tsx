@@ -1,6 +1,6 @@
 import { Mic, MicOff, Volume2, VolumeX, ArrowUp, X } from 'lucide-react';
 import {useEffect,useRef,useState} from 'react';
-import {profile,projects,doorSkills,experience} from '../data/portfolio';
+import {profile,projects,experience} from '../data/portfolio';
 import './PortfolioTools.css';
 const sections=['home','about','self-introduction','expertise','projects','experience','recognition','quick-view','contact'];
 const modes=['Navigate','Resume','Globe','Settings'] as const;
