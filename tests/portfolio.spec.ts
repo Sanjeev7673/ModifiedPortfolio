@@ -23,3 +23,14 @@ test('reduced motion and theme toggle',async({page})=>{
   await page.getByRole('switch',{name:'Toggle dark theme'}).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme','paper');
 });
+
+test('JARVIS answers without WebGPU',async({page})=>{
+ await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{configurable:true,value:undefined}));
+ await page.goto('/');
+ await page.getByRole('button',{name:'Activate JARVIS'}).click();
+ await page.getByRole('button',{name:'Enable free local AI (model download)'}).click();
+ await page.getByRole('textbox',{name:'Type a JARVIS command'}).fill('What are his skills?');
+ await page.getByRole('button',{name:'Send command'}).click();
+ await expect(page.getByText('Local AI unavailable. Showing portfolio information instead.')).toBeVisible();
+ await expect(page.getByText('Instant portfolio guide')).toBeVisible();
+});
