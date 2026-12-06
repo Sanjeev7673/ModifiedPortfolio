@@ -100,8 +100,8 @@ export function Hero() {
             <span className="portrait-corner corner-tl" /><span className="portrait-corner corner-tr" />
             <span className="portrait-corner corner-bl" /><span className="portrait-corner corner-br" />
             <div className="portrait-monogram">SK</div>
-            <div className="portrait-placeholder-label"><span>PORTRAIT IMAGE SLOT</span><span>4 : 5</span></div>
-            <span className="portrait-replace">Add /public/images/sanjeev-profile.png</span>
+            <div className="portrait-placeholder-label"><span>PORTRAIT</span><span>4 : 5</span></div>
+            <span className="portrait-replace">Sanjeev Kesavan</span>
           </div>
         )}
         <div className="portrait-caption"><span>01 / COIMBATORE, INDIA</span><span>BE CSE · EXPECTED 2028</span></div>

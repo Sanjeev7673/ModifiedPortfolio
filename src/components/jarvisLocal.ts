@@ -2,13 +2,13 @@ import {profile,projects,doorSkills,experience} from '../data/portfolio';
 type Msg={role:'user'|'assistant';text:string};
 let cachedWorker:Worker|null=null;
 export async function localReply(messages:Msg[],signal:AbortSignal,progress:(s:string)=>void):Promise<string>{
- if(!('gpu' in navigator))throw Error('WebGPU unavailable');
+ if(!('gpu' in navigator)||!await (navigator as unknown as {gpu:{requestAdapter:()=>Promise<unknown>}}).gpu.requestAdapter())throw Error('WebGPU unavailable');
  const worker=cachedWorker??(cachedWorker=new Worker('/jarvis-worker.js',{type:'module'}));
  return new Promise((resolve,reject)=>{
  const cleanup=()=>{clearTimeout(timer);signal.removeEventListener('abort',abort);worker.onmessage=null;worker.onerror=null};
  const reset=()=>{cleanup();worker.terminate();cachedWorker=null};
  const abort=()=>{reset();reject(Error('Cancelled'))};
- const timer=setTimeout(()=>{reset();reject(Error('Model timed out'))},25000);
+ const timer=setTimeout(()=>{reset();reject(Error('Model timed out'))},180000);
  if(signal.aborted){abort();return}signal.addEventListener('abort',abort,{once:true});
  worker.onerror=()=>{reset();reject(Error('Local model unavailable'))};
  worker.onmessage=e=>{if(e.data.progress){progress(String(e.data.progress));return}cleanup();if(typeof e.data.answer==='string'&&e.data.answer.trim()){progress('Local AI · SmolLM2');resolve(e.data.answer.trim())}else {reset();reject(Error('Local model failed'))}};

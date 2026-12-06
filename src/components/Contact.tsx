@@ -44,7 +44,7 @@ export function Contact() {
     if(!endpoint){setFeedback({ok:false,text:'Direct messaging is not configured yet. Please use Email me.'});return;}
     setSending(true);
     try{
-      const response=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});
+      const response=await fetch(endpoint,{method:'POST',signal:AbortSignal.timeout(20000),body:data,headers:{Accept:'application/json'}});
       if(!response.ok)throw new Error('Submission failed');
       form.reset();
       setFeedback({ok:true,text:'Message submitted successfully. Thank you for reaching out!'});
@@ -69,10 +69,10 @@ export function Contact() {
 
           <motion.form className="contact-form" onSubmit={sendMessage} variants={formVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
             <motion.p className="form-title" variants={fieldVariants}>TELL ME WHAT YOU&apos;RE THINKING <span>01 — 04</span></motion.p>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" /></motion.div>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" maxLength={100} autoComplete="name" required placeholder="Your name" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" maxLength={254} type="email" autoComplete="email" required placeholder="you@example.com" /></motion.div>
             <motion.div className="form-field" variants={fieldVariants}><label htmlFor="project-type">Project type</label><select id="project-type" name="projectType" defaultValue=""><option value="" disabled>Select a project type</option><option>Web development</option><option>App development</option><option>Cloud / DevOps</option><option>AI application</option><option>Other</option></select></motion.div>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required rows={3} placeholder="A few details about your idea..." /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" maxLength={3000} required rows={3} placeholder="A few details about your idea..." /></motion.div>
             <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" hidden aria-hidden="true"/><motion.button className="form-submit" type="submit" disabled={sending} variants={fieldVariants}>{sending?"Sending…":"Send Message"} <ArrowUpRight size={15} /></motion.button>
             <motion.p className="form-note" role="status" aria-live="polite" variants={fieldVariants}>{feedback?.text ?? "Send your enquiry directly, or use the email link."}</motion.p>
           </motion.form>
