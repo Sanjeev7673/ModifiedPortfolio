@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Sanjeev Kesavan — Portfolio",
+  "short_name": "Sanjeev Kesavan",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#edeae4",
+  "theme_color": "#edeae4",
+  "icons": [
+    {
+      "src": "/favicon.svg?v=sk2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
