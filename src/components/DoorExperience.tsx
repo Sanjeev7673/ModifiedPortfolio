@@ -1,76 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { doorSkills } from '../data/portfolio';
-import { Reveal } from './Sections';
-
-export function DoorExperience() {
-  const [hoveredDoor, setHoveredDoor] = useState<number | null>(null);
-  const [selectedDoor, setSelectedDoor] = useState<number | null>(null);
-  const reduced = useReducedMotion();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const [origin, setOrigin] = useState({ x: 0, y: 0 });
-  useEffect(() => {
-    if (selectedDoor === null) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedDoor(null); };
-    window.addEventListener('keydown', key);
-    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', key); triggerRef.current?.focus(); };
-  }, [selectedDoor]);
-  const activeDoor = selectedDoor === null ? null : doorSkills[selectedDoor];
-
-  return (
-    <section className="expertise-section paper-section" id="expertise">
-      <div className="section-shell">
-        <Reveal className="section-kicker"><span>02</span> / EXPERTISE</Reveal>
-        <Reveal className="doors-intro">
-          <h2>Magic happens<br /><em>behind the doors.</em></h2>
-          <p>Five paths I&apos;m exploring through study, practice and projects.</p>
-        </Reveal>
-        <div className="door-track" aria-label="Explore skill categories">
-          {doorSkills.map((door, index) => {
-            const isOpen = hoveredDoor === index || selectedDoor === index;
-            return (
-              <button
-                className={`door-button door-${door.theme} ${isOpen ? 'is-open' : ''} ${selectedDoor === index ? 'is-selected' : ''}`}
-                type="button"
-                key={door.title}
-                aria-pressed={selectedDoor === index}
-                aria-label={`${selectedDoor === index ? 'Close' : 'Open'} ${door.title} skills`}
-                aria-controls="door-detail"
-                onPointerEnter={() => setHoveredDoor(index)}
-                onPointerLeave={() => setHoveredDoor(null)}
-                onFocus={() => setHoveredDoor(index)}
-                onBlur={() => setHoveredDoor(null)}
-                onClick={event => { const r = event.currentTarget.getBoundingClientRect(); triggerRef.current = event.currentTarget; setOrigin({x:r.left+r.width/2-window.innerWidth/2,y:r.top+r.height/2-window.innerHeight/2}); setSelectedDoor(index); }}
-              >
-                <span className="door-frame">
-                  <span className="door-backdrop"><span>{door.description}</span></span>
-                  <span className="door-leaf"><span className="door-plaque">{door.title}</span><span className="door-handle"><i /></span><span className="door-number">0{index + 1}</span></span>
-                </span>
-                <span className="door-caption"><span>{door.title}</span><ArrowUpRight size={14} /></span>
-              </button>
-            );
-          })}
-        </div>
-        <AnimatePresence>
-          {activeDoor && selectedDoor !== null && (
-            <motion.div className="door-journey" role="dialog" aria-modal="true" aria-label={activeDoor.title} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reduced?0:.35}}>
-              <motion.div className="door-journey-room" initial={reduced?{opacity:1}:{x:origin.x,y:origin.y,scale:.16,opacity:0}} animate={{x:0,y:0,scale:1,opacity:1}} exit={{opacity:0,scale:reduced?1:.85}} transition={{duration:reduced?0:.85,delay:reduced?0:.25,ease:[.22,1,.36,1]}}>
-                <button ref={closeRef} className="door-journey-back" onClick={()=>setSelectedDoor(null)} onKeyDown={e=>{if(e.key==='Tab'){e.preventDefault();closeRef.current?.focus();}}}>← Back to doors</button>
-                <motion.div id="door-detail" className="door-detail-panel" initial={{opacity:0,y:reduced?0:24}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:.8,duration:reduced?0:.4}}>
-                  <div><p>BEHIND DOOR 0{selectedDoor+1}</p><h3>{activeDoor.title}</h3><span>{activeDoor.description}</span></div>
-                  <div className="door-skills">{activeDoor.skills.map((skill,index)=><motion.span key={skill} initial={{opacity:0,y:reduced?0:12}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:.95+index*.07}}>{skill}</motion.span>)}</div>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <div className="door-scroll-hint"><span>SELECT A DOOR TO EXPLORE</span><span>01 — 05 <ArrowUpRight size={12} /></span></div>
-      </div>
-    </section>
-  );
+import './SkillUniverse.css';
+import {useState,useRef,useEffect} from 'react';
+import {motion,AnimatePresence,useReducedMotion,useInView} from 'framer-motion';
+import {Globe,Smartphone,Cloud,BrainCircuit,ArrowUpRight} from 'lucide-react';
+import {doorSkills,projects} from '../data/portfolio';
+function DevOpsMark({size=25}:{size?:number}){return <svg width={size} height={size} viewBox="0 0 48 32" fill="none" aria-hidden="true"><path d="M24 16C18 5 14 4 10 4a12 12 0 0 0 0 24c5 0 9-4 14-12s9-12 14-12a12 12 0 0 1 0 24c-5 0-9-4-14-12Z" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/><path d="m12 9 5 1-1-5M36 23l-5-1 1 5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>}
+const icons=[Globe,Smartphone,Cloud,DevOpsMark,BrainCircuit];
+const related=[[1,3],[0],[0,5],[],[0,1]];
+const workflows=[['Browser','React interface','API'],['Mobile UI','Flutter','Firebase'],['Client','Cloud services','Storage'],['Source','CI/CD','Deployment'],['Input','AI model','Output']];
+const point=(i:number,n:number,r:number)=>({x:50+r*Math.cos(-Math.PI/2+i*2*Math.PI/n),y:50+r*Math.sin(-Math.PI/2+i*2*Math.PI/n)});
+export function DoorExperience(){
+const [active,setActive]=useState<number|null>(null);const systemReduced=useReducedMotion();const [recruit,setRecruit]=useState(()=>document.documentElement.classList.contains('recruiter-mode'));useEffect(()=>{const handler=(e:Event)=>setRecruit(Boolean((e as CustomEvent).detail));window.addEventListener('portfolio-recruiter',handler);return()=>window.removeEventListener('portfolio-recruiter',handler)},[]);const [pageVisible,setPageVisible]=useState(()=>!document.hidden);useEffect(()=>{const update=()=>setPageVisible(!document.hidden);document.addEventListener('visibilitychange',update);return()=>document.removeEventListener('visibilitychange',update)},[]);const reduced=systemReduced||recruit;const root=useRef<HTMLDivElement>(null);const visible=useInView(root,{amount:.2});const buttons=useRef<(HTMLButtonElement|null)[]>([]);
+const [phase,setPhase]=useState(0);const [paused,setPaused]=useState(false);const [interacting,setInteracting]=useState(false);useEffect(()=>{if(reduced||!visible||!pageVisible||paused||interacting||active!==null)return;let frame=0,last=0;const tick=(now:number)=>{if(!last)last=now;if(now-last>=50){const dt=Math.min(now-last,100);last=now;if(!document.hidden)setPhase(p=>p+dt/65000);}frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[reduced,visible,pageVisible,paused,interacting,active]);const radii=[19,26,33,40,46];const orbit=(i:number)=>{const a=-Math.PI/2+i*2*Math.PI/5+phase*2*Math.PI*(1.8-i*.23);const radius=active===null?radii[i]:43;return {x:50+radius*Math.cos(a),y:50+radius*.72*Math.sin(a)}};const close=()=>{const i=active;setActive(null);if(i!==null)requestAnimationFrame(()=>buttons.current[i]?.focus())};
+return <section id="expertise" className="expertise-section paper-section universe"><div className="section-shell"><p className="section-kicker">02 / EXPERTISE</p><div className="universe-intro"><h2 className="editorial-heading">An interconnected<br/><em>skillset.</em></h2><p>Five domains. One evolving technical universe.<br/>Select a domain to unfold its blueprint.</p></div><div ref={root} className="universe-stage solar-system" data-live={visible&&pageVisible&&!paused&&!interacting&&!reduced} data-selected={active!==null} onPointerMove={e=>{if(reduced||e.pointerType!=="mouse")return;const rect=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--tilt-x",((e.clientY-rect.top)/rect.height-.5)*-8+"deg");e.currentTarget.style.setProperty("--tilt-y",((e.clientX-rect.left)/rect.width-.5)*8+"deg")}} onPointerLeave={e=>{e.currentTarget.style.setProperty("--tilt-x","0deg");e.currentTarget.style.setProperty("--tilt-y","0deg")}} onKeyDown={e=>{if(e.key==='Escape'&&active!==null)close()}}>
+<div className="solar-stars" aria-hidden="true">{Array.from({length:64},(_,i)=><i key={i} style={{left:(i*37.71%100)+"%",top:(i*23.19%100)+"%",animationDelay:-(i%9)*.6+"s",width:i%7===0?3:1.5,height:i%7===0?3:1.5}}/>)}</div><svg className="universe-map" viewBox="0 0 100 100" aria-hidden="true"><g className="solar-orbits">{radii.map((r,i)=><motion.ellipse key={r} cx="50" cy="50" rx={r} ry={r*.72} fill="none" stroke="currentColor" strokeWidth=".13" strokeDasharray={undefined} initial={reduced?false:{pathLength:0,opacity:0}} whileInView={{pathLength:1,opacity:.5}} viewport={{once:true}} transition={{duration:reduced?0:1.1,delay:i*.13}}/>)}</g>{doorSkills.map((d,i)=>{const p=orbit(i);return <g key={d.title} opacity={active===null||active===i?1:.16}><motion.path d={'M50 50 L'+p.x+' '+p.y} stroke="currentColor" strokeWidth=".2" fill="none" initial={reduced?false:{pathLength:0}} whileInView={{pathLength:1}} viewport={{once:true}} transition={{duration:reduced?0:.9,delay:i*.12}}/>{!reduced&&visible&&pageVisible&&!paused&&!interacting&&active===null&&<motion.circle r=".65" fill="var(--accent)" animate={{opacity:[0,1,0]}} cx={50+(p.x-50)*.65} cy={50+(p.y-50)*.65} transition={{duration:2.4,repeat:Infinity,delay:i*.4}}/>}</g>})}{active!==null&&doorSkills[active].skills.map((skill,j)=>{const p=point(j,doorSkills[active].skills.length,23);return <motion.path key={skill} d={"M50 50 L"+p.x+" "+p.y} stroke="currentColor" strokeWidth=".22" strokeDasharray="1 1" fill="none" initial={reduced?false:{pathLength:0}} animate={{pathLength:1}} transition={{duration:reduced?0:.65,delay:j*.08}}/>})}</svg>
+<motion.div className="universe-core" animate={{scale:active===null?1:.72,opacity:active===null?1:0}} transition={{duration:reduced?0:.5}} aria-hidden="true"><span className="solar-sun-surface"/><span>EXPERTISE</span><strong>05</strong><small>DOMAINS</small></motion.div>
+{doorSkills.map((d,i)=>{const p=orbit(i),Icon=icons[i];return <motion.div key={d.title} className="universe-position" data-planet={i} initial={reduced?false:{left:'50%',top:'50%',opacity:0,scale:.4}} animate={{left:(active===i?50:p.x)+'%',top:(active===i?50:p.y)+'%',scale:active===i?1.12:active===null?1:.83,opacity:active===null||active===i?1:.38}} transition={reduced?{duration:0}:active===null?{duration:.12,ease:"linear"}:{type:"spring",stiffness:105,damping:19}}><motion.button ref={el=>{buttons.current[i]=el}} className="universe-domain" onPointerEnter={()=>setInteracting(true)} onPointerLeave={()=>setInteracting(false)} onFocus={()=>setInteracting(true)} onBlur={()=>setInteracting(false)} aria-expanded={active===i} aria-controls="universe-blueprint" onClick={()=>active===i?close():setActive(i)} whileHover={reduced?undefined:{scale:1.07,y:-6}} whileTap={reduced?undefined:{scale:.96}}><span className="universe-planet-icon"><span className="solar-surface"/><span className="solar-shade"/><Icon size={36}/></span><small>0{i+1}</small><strong>{d.title}</strong></motion.button></motion.div>})}
+<AnimatePresence>{active!==null&&doorSkills[active].skills.map((skill,j)=>{const p=point(j,doorSkills[active].skills.length,23);return <motion.span key={active+'-'+skill} className="universe-satellite" initial={reduced?false:{left:'50%',top:'50%',opacity:0,scale:.2}} animate={{left:p.x+'%',top:p.y+'%',opacity:1,scale:1}} exit={{left:'50%',top:'50%',opacity:0,scale:.2}} transition={{duration:reduced?0:.55,delay:reduced?0:j*.075}}><span className="universe-satellite-body"><i className="solar-moon"/>{skill}</span></motion.span>})}</AnimatePresence></div><div className="universe-motion-control"><button onClick={()=>setPaused(p=>!p)} aria-pressed={paused}>{paused?"Resume orbit":"Pause orbit"}</button></div>
+<div className="universe-mobile-nav" aria-label="Expertise domains">{doorSkills.map((d,i)=><button key={d.title} aria-pressed={active===i} onClick={()=>setActive(i)}>{d.title}</button>)}</div>
+<div id="universe-blueprint"><AnimatePresence mode="wait">{active!==null&&<motion.div key={active} className="universe-blueprint" initial={{opacity:0,y:reduced?0:24}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:12}} transition={{duration:reduced?0:.45}}><header><span>TECHNICAL BLUEPRINT / 0{active+1}</span><button onClick={close}>Reassemble universe ↻</button></header><h3>{doorSkills[active].title}</h3><p>{doorSkills[active].description}</p><div className="universe-layers">{workflows[active].map((label,i)=><motion.div key={label} initial={reduced?false:{opacity:0,y:-28,rotateX:25}} animate={{opacity:1,y:0,rotateX:0}} transition={{duration:reduced?0:.65,delay:reduced?0:i*.12}}><span>0{i+1}</span><strong>{label}</strong><ArrowUpRight size={18}/></motion.div>)}</div><div className="universe-skills">{doorSkills[active].skills.map((skill,i)=><motion.span key={skill} initial={reduced?false:{opacity:0,y:10}} animate={{opacity:1,y:0}} transition={{delay:reduced?0:i*.06}}>{skill}</motion.span>)}</div>{related[active].length>0&&<p>Related work: {related[active].map(i=><a key={i} href={'#project-'+projects[i].number}>{projects[i].title} ↗ </a>)}</p>}</motion.div>}</AnimatePresence></div></div></section>
 }

@@ -8,3 +8,5 @@
 .portrait-column .portrait-reveal .portrait-image{left:-43%;top:-49%;width:165%}
 .portrait-column .portrait-image-frame.portrait-reveal{aspect-ratio:.78}
 .portrait-column .portrait-reveal{mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%)}
+
+.portrait-column .portrait-reveal{mask-image:linear-gradient(to right,transparent,#000 9%,#000),linear-gradient(#000 92%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000),linear-gradient(#000 92%,transparent);-webkit-mask-composite:source-in}

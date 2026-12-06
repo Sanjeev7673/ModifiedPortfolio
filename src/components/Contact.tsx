@@ -16,32 +16,45 @@ const fieldVariants: Variants = {
 
 const footerLinks = [
   ['home', 'Home'], ['about', 'About'], ['expertise', 'Expertise'],
-  ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact'],
+  ['projects', 'Projects'], ['experience', 'Experience'], ['recognition', 'Recognition'], ['contact', 'Contact'],
 ];
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
+  const [copyError,setCopyError]=useState(false);
 
   async function copyEmail() {
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      setCopied(false);
+      setCopyError(true);
     }
   }
 
-  function composeEmail(event: FormEvent<HTMLFormElement>) {
+  const [sending,setSending]=useState(false);
+  const [feedback,setFeedback]=useState<{ok:boolean;text:string}|null>(null);
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get('name') ?? '').trim();
-    const email = String(formData.get('email') ?? '').trim();
-    const projectType = String(formData.get('projectType') ?? '').trim();
-    const message = String(formData.get('message') ?? '').trim();
-    const subject = encodeURIComponent(`${projectType || 'Portfolio enquiry'} from ${name}`);
-    const body = encodeURIComponent(`${message}\n\nProject type: ${projectType}\nFrom: ${name}\nEmail: ${email}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    if(sending)return;
+    const form=event.currentTarget;
+    const data=new FormData(form);
+    const endpoint=import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
+    setFeedback(null);
+    if(!endpoint){setFeedback({ok:false,text:'Direct messaging is not configured yet. Please use Email me.'});return;}
+    setSending(true);
+    const controller=new AbortController();
+    const timer=window.setTimeout(()=>controller.abort(),20000);
+    try{
+      const response=await fetch(endpoint,{method:'POST',signal:controller.signal,body:data,headers:{Accept:'application/json'}});
+      if(!response.ok)throw new Error('Submission failed');
+      form.reset();
+      setFeedback({ok:true,text:'Message submitted successfully. Thank you for reaching out!'});
+    }catch{setFeedback({ok:false,text:controller.signal.aborted?'Request timed out. Please try again or email me directly.':'Could not send your message. Please try again or use Email me.'});}
+    finally{window.clearTimeout(timer);setSending(false);}
   }
 
   return (
@@ -49,24 +62,24 @@ export function Contact() {
       <div className="contact-inner">
         <div className="contact-main">
           <div className="contact-copy">
-            <p className="contact-eyebrow"><span className="status-dot" /> COIMBATORE, INDIA <span>·</span> OPEN TO GOOD IDEAS</p>
-            <motion.h2 initial={{ opacity: 1, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>Need something built?<br /><em>Let&apos;s make it happen.</em></motion.h2>
+            <p className="contact-eyebrow"><span className="status-dot" /> COIMBATORE, INDIA <span>·</span> CONTACT</p>
+            <motion.h2 initial={{ opacity: 1, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>Need something built?<br /><em>Let&apos;s build what&apos;s next.</em></motion.h2>
             <motion.p className="contact-intro" initial={{ opacity: 1, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ delay: 0.12, duration: 0.55 }}>Have an idea, project or opportunity? Let&apos;s connect and create something meaningful.</motion.p>
-            <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Let&apos;s talk <span><ArrowRight size={16} /></span></a>
+            <a className="pill-button pill-paper" href={`mailto:${profile.email}`} onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget}>Email me <span><ArrowRight size={16} /></span></a>
             <div className="contact-address-row">
               <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}<ArrowUpRight size={15} /></a>
-              <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy email'}</button>
+              <button className="copy-email" type="button" onClick={copyEmail} aria-live="polite">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : copyError ? 'Copy failed — select email manually' : 'Copy email'}</button>
             </div>
           </div>
 
-          <motion.form className="contact-form" onSubmit={composeEmail} variants={formVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
+          <motion.form className="contact-form" onSubmit={sendMessage} variants={formVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.18 }}>
             <motion.p className="form-title" variants={fieldVariants}>TELL ME WHAT YOU&apos;RE THINKING <span>01 — 04</span></motion.p>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" /></motion.div>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" maxLength={100} autoComplete="name" required placeholder="Your name" /></motion.div>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" maxLength={254} type="email" autoComplete="email" required placeholder="you@example.com" /></motion.div>
             <motion.div className="form-field" variants={fieldVariants}><label htmlFor="project-type">Project type</label><select id="project-type" name="projectType" defaultValue=""><option value="" disabled>Select a project type</option><option>Web development</option><option>App development</option><option>Cloud / DevOps</option><option>AI application</option><option>Other</option></select></motion.div>
-            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required rows={3} placeholder="A few details about your idea..." /></motion.div>
-            <motion.button className="form-submit" type="submit" variants={fieldVariants}>Open email draft <ArrowUpRight size={15} /></motion.button>
-            <motion.p className="form-note" variants={fieldVariants}>Your email app opens with the message ready to send.</motion.p>
+            <motion.div className="form-field" variants={fieldVariants}><label htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" maxLength={3000} required rows={3} placeholder="A few details about your idea..." /></motion.div>
+            <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" hidden aria-hidden="true"/><motion.button className="form-submit" type="submit" disabled={sending} variants={fieldVariants}>{sending?"Sending…":"Send Message"} <ArrowUpRight size={15} /></motion.button>
+            <motion.p className="form-note" role="status" aria-live="polite" variants={fieldVariants}>{feedback?.text ?? "Send your enquiry directly, or use the email link."}</motion.p>
           </motion.form>
         </div>
 

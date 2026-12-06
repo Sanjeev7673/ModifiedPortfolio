@@ -15,10 +15,11 @@ export function Hero() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
+      if(reduceMotion || document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
       setRoleIndex((current) => (current + 1) % roles.length);
-    }, 3200);
+    }, 4200);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -53,13 +54,13 @@ export function Hero() {
       <motion.div className="hero-wash" aria-hidden="true" initial={{ scaleX: reduceMotion ? 1 : 0.84 }} animate={{ scaleX: 1 }} transition={{ duration: reduceMotion ? 0 : 1.25, ease: [0.22, 1, 0.36, 1] }} />
       <div className="hero-copy">
         <motion.p className="hero-status" initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.12, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>
-          <span className="status-dot" /> COMPUTER SCIENCE &amp; ENGINEERING STUDENT
+          <span className="status-dot" /> COIMBATORE · BE CSE
         </motion.p>
         <h1 id="hero-title">
           <motion.span className="hero-heading-line" initial={{ opacity: 1, y: reduceMotion ? 0 : 28 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.24, duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }}>Hello, I&apos;m</motion.span>
           <motion.span className="hero-heading-line hero-heading-second" initial={{ opacity: 1, y: reduceMotion ? 0 : 32 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.38, duration: reduceMotion ? 0 : 0.78, ease: [0.22, 1, 0.36, 1] }}>Sanjeev.</motion.span>
         </h1>
-        <div className="hero-role">
+        <span className="sr-only">{roles.join(", ")}</span><div className="hero-role">
           <span className="hero-role-prefix">I AM A</span>
           <motion.span
             className="role-ticket"
@@ -67,7 +68,7 @@ export function Hero() {
             initial={{ opacity: 1, y: reduceMotion ? 0 : 18, rotate: reduceMotion ? 0 : -2, scale: reduceMotion ? 1 : 0.98 }}
             animate={{ opacity: 1, y: 0, rotate: 0 }}
             transition={{ delay: reduceMotion ? 0 : 0.52, duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
-            aria-live="polite"
+            aria-hidden="true"
           >
             <span className="ticket-loops" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></span>
             <strong>{roles[roleIndex]}</strong>
@@ -77,29 +78,30 @@ export function Hero() {
         <motion.p className="hero-introduction" initial={{ opacity: 1, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.72, duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}>
           {profile.introduction}
         </motion.p>
-        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>Building digital experiences through code, creativity and technology.</motion.p>
+        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>From interface to infrastructure.</motion.p>
         <div className="hero-actions">
           <motion.a className="pill-button pill-dark" href="#projects" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.98, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>See my work <span><ArrowRight size={16} /></span></motion.a>
           <motion.a className="pill-button pill-light" href="#contact" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.1, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>Let&apos;s talk <ArrowUpRight size={15} /></motion.a>
+<button className="pill-button pill-light" onClick={()=>window.dispatchEvent(new CustomEvent("portfolio-tool",{detail:"Resume"}))}>View resume ↗</button>
         </div>
-        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.22, duration: 0.45 }}>SCROLL TO EXPLORE <ArrowDown size={13} /></motion.a>
+        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.22, duration: 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
       </div>
 
-      <motion.div className="portrait-column" initial={{ opacity: 1, y: reduceMotion ? 0 : 18, clipPath: reduceMotion ? 'inset(0% 0 0 0)' : 'inset(8% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
+      <motion.div className="portrait-column" initial={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
         {showPortrait ? (
           <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
             {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
-            <img className="portrait-image" src="/images/sanjeev-profile.png" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
+            <img className="portrait-image" src="/images/sanjeev-profile.png" alt="Sanjeev Kesavan" loading="eager" decoding="auto" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
             <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" src="/images/sanjeev-profile.png" alt="" draggable={false} /></div>
-            {!portraitLoaded && <div className="portrait-placeholder" aria-hidden="true"><div className="portrait-monogram">SK</div><div className="portrait-placeholder-label"><span>LOADING PORTRAIT</span><span>4 : 5</span></div></div>}
+            
           </div>
         ) : (
           <div className="portrait-placeholder" role="img" aria-label="Portrait placeholder for Sanjeev Kesavan">
             <span className="portrait-corner corner-tl" /><span className="portrait-corner corner-tr" />
             <span className="portrait-corner corner-bl" /><span className="portrait-corner corner-br" />
             <div className="portrait-monogram">SK</div>
-            <div className="portrait-placeholder-label"><span>PORTRAIT IMAGE SLOT</span><span>4 : 5</span></div>
-            <span className="portrait-replace">Add /public/images/sanjeev-profile.png</span>
+            <div className="portrait-placeholder-label"><span>PORTRAIT</span><span>4 : 5</span></div>
+            <span className="portrait-replace">Sanjeev Kesavan</span>
           </div>
         )}
         <div className="portrait-caption"><span>01 / COIMBATORE, INDIA</span><span>BE CSE · EXPECTED 2028</span></div>
