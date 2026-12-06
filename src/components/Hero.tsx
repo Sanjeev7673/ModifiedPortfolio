@@ -19,7 +19,7 @@ export function Hero() {
       setRoleIndex((current) => (current + 1) % roles.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [reduceMotion, portraitLoaded, showPortrait]);
+  }, [reduceMotion]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -36,7 +36,7 @@ export function Hero() {
       if (timer !== undefined) window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', settleWhenHidden);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, portraitLoaded, showPortrait]);
 
   const reveal = (event: PointerEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
@@ -84,7 +84,7 @@ export function Hero() {
           <motion.a className="pill-button pill-light" href="#contact" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.1, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>Let&apos;s talk <ArrowUpRight size={15} /></motion.a>
 <button className="pill-button pill-light" onClick={()=>window.dispatchEvent(new CustomEvent("portfolio-tool",{detail:"Resume"}))}>View resume ↗</button>
         </div>
-        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.22, duration: 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
+        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: reduceMotion ? 0 : 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.22, duration: reduceMotion ? 0 : 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
       </div>
 
       <motion.div className="portrait-column" initial={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
