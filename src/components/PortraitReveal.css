@@ -10,3 +10,7 @@
 .portrait-column .portrait-reveal{mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 92%,transparent 100%)}
 
 .portrait-column .portrait-reveal{mask-image:linear-gradient(to right,transparent,#000 9%,#000),linear-gradient(#000 92%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000),linear-gradient(#000 92%,transparent);-webkit-mask-composite:source-in}
+
+/* Maintain readable timeline counters in both palettes. */
+:root[data-theme="paper"] .timeline-count{color:#625e55;opacity:1}
+:root[data-theme="night"] .timeline-count{color:#bdb8ae;opacity:1}
