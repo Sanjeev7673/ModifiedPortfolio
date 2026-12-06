@@ -19,7 +19,7 @@ export function Hero() {
       setRoleIndex((current) => (current + 1) % roles.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, [reduceMotion, portraitLoaded, showPortrait]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -30,7 +30,7 @@ export function Hero() {
       }
     };
     if (document.visibilityState === 'hidden' || reduceMotion) setIntroSettled(true);
-    else timer = window.setTimeout(() => setIntroSettled(true), 1900);
+    else if (portraitLoaded || !showPortrait) timer = window.setTimeout(() => setIntroSettled(true), 1900);
     document.addEventListener('visibilitychange', settleWhenHidden);
     return () => {
       if (timer !== undefined) window.clearTimeout(timer);
