@@ -53,7 +53,7 @@ export function Contact() {
       if(!response.ok)throw new Error('Submission failed');
       form.reset();
       setFeedback({ok:true,text:'Message submitted successfully. Thank you for reaching out!'});
-    }catch{setFeedback({ok:false,text:'Could not send your message. Please try again or use Email me.'});}
+    }catch{setFeedback({ok:false,text:controller.signal.aborted?'Request timed out. Please try again or email me directly.':'Could not send your message. Please try again or use Email me.'});}
     finally{window.clearTimeout(timer);setSending(false);}
   }
 
