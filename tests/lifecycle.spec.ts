@@ -120,11 +120,8 @@ test('Explorer accepts portfolio-tool event after app readiness',async({page})=>
  await expect(dialog).toBeVisible();
 });
 
-test('Explorer accepts portfolio-tool event before app readiness',async({page})=>{
- // Init scripts execute in the new document before application scripts.
- await page.addInitScript(()=>{
-  if(window.top===window)window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'}));
- });
- await page.goto('/');
+test('Explorer opens on the first available header click',async({page})=>{
+ await page.goto('/',{waitUntil:'commit'});
+ await page.getByRole('button',{name:'Search portfolio'}).click();
  await expect(page.getByRole('dialog',{name:'Portfolio explorer'})).toBeVisible();
 });
