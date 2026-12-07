@@ -125,3 +125,27 @@ test('Explorer opens on the first available header click',async({page})=>{
  await page.getByRole('button',{name:'Search portfolio'}).click();
  await expect(page.getByRole('dialog',{name:'Portfolio explorer'})).toBeVisible();
 });
+
+test('Explorer immediately reopens through real Search click',async({page})=>{
+ await page.goto('/');
+ const search=page.getByRole('button',{name:'Search portfolio'});
+ const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
+ await search.click();
+ await expect(dialog).toBeVisible();
+ await dialog.getByRole('button',{name:'Close explorer'}).click();
+ await search.click();
+ await expect(dialog).toBeVisible();
+});
+
+test('Explorer preserves same-tick reopen request',async({page})=>{
+ await page.goto('/');
+ const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
+ await page.getByRole('button',{name:'Search portfolio'}).click();
+ await expect(dialog).toBeVisible();
+ await dialog.getByRole('button',{name:'Close explorer'}).evaluate(button=>{
+  (button as HTMLButtonElement).click();
+  window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Navigate'}));
+ });
+ await expect(dialog).toBeVisible();
+ await expect(dialog.getByRole('button',{name:'home ↗',exact:true})).toBeVisible();
+});
