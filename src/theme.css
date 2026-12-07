@@ -454,3 +454,12 @@ body,#root,button,input,textarea,select{font-family:var(--display-font)}
 #root :is(.about-copy p,.pf-lede,.pf-intro p,.pf-value p,.timeline-company,.museum-intro p,.universe-intro p){color:var(--ink-soft);line-height:1.6}
 #root :is(.menu-trigger,.compact-theme,.pill-light){border-color:var(--rule)}
 #root .header-local-clock .clock-digit-slot,#root .header-local-clock .clock-period{opacity:1}
+
+/* Mobile timeline: override legacy fixed columns and global important year sizing. */
+@media(max-width:767px){
+ #root #experience .timeline-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;gap:12px!important;align-items:start!important;min-height:0;padding:24px 0;}
+ #root #experience .timeline-year{grid-area:1 / 1 / 2 / 2!important;position:static!important;font-size:clamp(36px,11vw,64px)!important;line-height:1!important;transform:none!important;margin:0!important;}
+ #root #experience .timeline-body{grid-area:2 / 1 / 3 / 3!important;position:static!important;min-width:0!important;padding:0!important;margin:0!important;}
+ #root #experience .timeline-count{grid-area:1 / 2 / 2 / 3!important;position:static!important;justify-self:end;}
+ #root #experience .timeline-body h3{overflow-wrap:anywhere;}
+}
