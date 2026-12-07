@@ -22,6 +22,9 @@ test('JARVIS ignores a stale video reply after close and reopen',async({page})=>
  await input.fill('Play video');
  await page.getByRole('button',{name:'Send command'}).click();
  await expect.poll(()=>page.evaluate(()=>typeof (window as any).__lateReply)).toBe('function');
+ await input.fill('Keep this draft');
+ await input.evaluate(el=>el.closest('form')!.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+ await expect(input).toHaveValue('Keep this draft');
  await page.locator('.jar-panel').getByRole('button',{name:'Close JARVIS'}).click();
  await page.getByRole('button',{name:'Activate JARVIS'}).click();
  await input.fill('What are his skills?');
@@ -36,7 +39,7 @@ test('JARVIS cancels speech on close',async({page})=>{
  await page.addInitScript(()=>{
   (window as any).__speech={cancel:0,speak:0};
   Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
-   cancel:()=>{(window as any).__speech.cancel++},speak:()=>{(window as any).__speech.speak++},resume:()=>{},getVoices:()=>[]
+   cancel:()=>{(window as any).__speech.cancel++},speak:(u:unknown)=>{(window as any).__speech.speak++;(window as any).__utterance=u},resume:()=>{},getVoices:()=>[]
   }});
   Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(public text:string){}}});
  });
@@ -47,6 +50,10 @@ test('JARVIS cancels speech on close',async({page})=>{
  const before=await page.evaluate(()=>(window as any).__speech.cancel);
  await page.locator('.jar-panel').getByRole('button',{name:'Close JARVIS'}).click();
  await expect.poll(()=>page.evaluate(()=>(window as any).__speech.cancel)).toBeGreaterThan(before);
+ await page.getByRole('button',{name:'Activate JARVIS'}).click();
+ await page.evaluate(()=>{const u=(window as any).__utterance;u.onstart?.();u.onerror?.()});
+ await expect(page.locator('.jar-status').getByRole('status')).toHaveText('READY');
+ await expect(page.getByText('Speech playback failed. Try the speaker button again.')).toHaveCount(0);
 });
 
 test('Explorer repeatedly closes audio contexts without application errors',async({page})=>{
@@ -70,4 +77,27 @@ test('Explorer repeatedly closes audio contexts without application errors',asyn
   await expect.poll(()=>page.evaluate(()=>(window as any).__contexts.every((c:AudioContext)=>c.state==='closed'))).toBe(true);
  }
  expect(errors).toEqual([]);
+});
+
+test('Explorer navigation starts a sound and closes its context',async({page})=>{
+ await page.addInitScript(()=>{
+  const Original=window.AudioContext;
+  (window as any).__audioEvents=[];
+  Object.defineProperty(window,'AudioContext',{configurable:true,value:class extends Original{
+   constructor(){super();(window as any).__audioEvents.push('create')}
+   createOscillator(){const o=super.createOscillator();const start=o.start.bind(o);o.start=(when?:number)=>{(window as any).__audioEvents.push('start');start(when)};return o}
+   close(){(window as any).__audioEvents.push('close');return super.close()}
+  }});
+ });
+ await page.goto('/');
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'})));
+ const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
+ await dialog.getByRole('checkbox',{name:'Interaction sounds'}).check();
+ await dialog.getByRole('button',{name:'Navigate',exact:true}).click();
+ await dialog.getByRole('button',{name:'Close explorer'}).click();
+ await expect.poll(()=>page.evaluate(()=>(window as any).__audioEvents)).toEqual(['create','start','close']);
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Navigate'})));
+ await dialog.getByRole('button',{name:'home ↗',exact:true}).click();
+ await expect(dialog).not.toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>(window as any).__audioEvents)).toEqual(['create','start','close','create','start','close']);
 });
