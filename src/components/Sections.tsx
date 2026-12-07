@@ -1,3 +1,4 @@
+import './TimelineResponsive.css';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
