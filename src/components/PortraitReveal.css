@@ -14,3 +14,7 @@
 /* Maintain readable timeline counters in both palettes. */
 :root[data-theme="paper"] .timeline-count{color:#625e55;opacity:1}
 :root[data-theme="night"] .timeline-count{color:#bdb8ae;opacity:1}
+
+@media(max-width:767px){
+ .portrait-column .portrait-reveal .portrait-image{inset:0;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center bottom;}
+}
