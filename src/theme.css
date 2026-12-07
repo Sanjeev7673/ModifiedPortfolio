@@ -472,3 +472,11 @@ body,#root,button,input,textarea,select{font-family:var(--display-font)}
  #root .site-header .header-local-clock{display:none!important;}
  #root .jar-widget{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));}
 }
+
+@media(max-width:767px){
+ #experience .timeline-row .timeline-body{width:auto;}
+ #experience .timeline-row .timeline-progress-rule{grid-column:1 / -1;}
+ .site-header .compact-theme{right:max(12px,env(safe-area-inset-right));}
+ .jar-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow:auto;}
+ .pt-particles{display:none;}
+}
