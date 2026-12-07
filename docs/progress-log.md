@@ -50,3 +50,9 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - 7b09c69503044139faff81661199cf83e495a086 Navbar synchronous menu toggle via existing flushSync; timing hypothesis, not verified.
 - 5acb2c144c117e879cdc275232002d271c02c9f2 adds mobile screenshot regression assertions at 320/390/767 (clock hidden, theme visible, timeline year/body separation), original tests unchanged. Expected 132 tests. CI [{"id":47769178581,"status":"in_progress"},{"id":47769178632,"status":"in_progress"}].
 - Next verify CI and Vercel preview then publish only after approved verification gate. No production change yet. Broader Stage 2–4 and Stage 6 checks remain incomplete.
+
+## Stage 5 follow-up
+- 47769178632 audit job 146461278631: 130/132 passed, stress 20/20, security passed. Firefox anchor 390 failed because #projects was null; WebKit original keyboard wrap failed. All nine screenshot regression assertions passed.
+- f94a971878e19e2b480c5ff015f2397088b2308d Navbar hash navigation waits up to 10s for lazy target, then scrolls; verified by code only, pending CI.
+- d9f3c4288191bf07e49e37f2f7f64c3af8fd96ed tests wait for target attachment and menu expanded/aria-hidden/body lock readiness. Existing focus and geometry assertions retained. This is a test synchronization correction, not proof of keyboard defect resolution. CI [{"id":47770310387,"status":"in_progress"},{"id":47770310274,"status":"in_progress"}].
+- Next verify new suite, then production per approval; broader checks remain incomplete.
