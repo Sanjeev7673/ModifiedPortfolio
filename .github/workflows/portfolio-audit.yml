@@ -18,6 +18,9 @@ jobs:
       - run: npx --no-install tsc -b
       - run: npm audit --audit-level=high
       - run: npm run test:e2e
+      - name: Chromium Explorer reopen stress test
+        if: always()
+        run: npx playwright test tests/lifecycle.spec.ts --project=chromium --grep 'Explorer (immediately reopens|preserves same-tick)' --repeat-each=10 --workers=1 --output=test-results/reopen-stress
       - name: Upload failed lifecycle diagnostics (portfolio only)
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -26,6 +29,8 @@ jobs:
           path: |
             test-results/lifecycle-*/trace.zip
             test-results/lifecycle-*/test-failed-*.png
+            test-results/reopen-stress/lifecycle-*/trace.zip
+            test-results/reopen-stress/lifecycle-*/test-failed-*.png
           if-no-files-found: ignore
           retention-days: 3
       - name: Lighthouse
