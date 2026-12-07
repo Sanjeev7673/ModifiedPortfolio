@@ -107,3 +107,24 @@ test('Explorer navigation starts a sound and closes its context',async({page})=>
  await expect(dialog).not.toBeVisible();
  await expect.poll(()=>page.evaluate(()=>(window as any).__audioEvents)).toEqual(['create','start','close','create','start','close']);
 });
+
+test('Explorer accepts portfolio-tool event after app readiness',async({page})=>{
+ await page.goto('/');
+ const trigger=page.getByRole('button',{name:'Recruiter and accessibility settings'});
+ const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
+ await trigger.click();
+ await expect(dialog).toBeVisible();
+ await dialog.getByRole('button',{name:'Close explorer'}).click();
+ await expect(dialog).not.toBeVisible();
+ await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'})));
+ await expect(dialog).toBeVisible();
+});
+
+test('Explorer accepts portfolio-tool event before app readiness',async({page})=>{
+ // Init scripts execute in the new document before application scripts.
+ await page.addInitScript(()=>{
+  if(window.top===window)window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'}));
+ });
+ await page.goto('/');
+ await expect(page.getByRole('dialog',{name:'Portfolio explorer'})).toBeVisible();
+});
