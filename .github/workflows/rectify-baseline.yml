@@ -1,0 +1,22 @@
+name: Rectification baseline history
+on:
+  push:
+    branches: [review/rectify-final]
+    paths: ['.github/workflows/rectify-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Baseline and main history
+        run: |
+          for branch in review/final-audit-rectifications main; do
+            echo "BRANCH $branch"
+            git rev-parse "origin/$branch"
+            git log --oneline -15 "origin/$branch"
+          done

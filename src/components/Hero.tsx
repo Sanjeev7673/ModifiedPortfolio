@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent } from 'react';
+import { useEffect, useState, useRef, type PointerEvent } from 'react';
 import './PortraitReveal.css';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -10,16 +10,18 @@ export function Hero() {
   const [introSettled, setIntroSettled] = useState(false);
   const [portraitError, setPortraitError] = useState(false);
   const [portraitLoaded, setPortraitLoaded] = useState(false);
+  const revealFrame = useRef<number | null>(null);
+  useEffect(() => () => { if (revealFrame.current !== null) cancelAnimationFrame(revealFrame.current); }, []);
   const reduceMotion = useReducedMotion();
   const showPortrait = __PROFILE_IMAGE_AVAILABLE__ && !portraitError;
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if(reduceMotion || document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
+      if(!introSettled || reduceMotion || document.hidden || document.querySelector('.hero-role:hover, .hero-role:focus-within')) return;
       setRoleIndex((current) => (current + 1) % roles.length);
     }, 4200);
     return () => window.clearInterval(timer);
-  }, [reduceMotion]);
+  }, [reduceMotion, introSettled]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -30,22 +32,28 @@ export function Hero() {
       }
     };
     if (document.visibilityState === 'hidden' || reduceMotion) setIntroSettled(true);
-    else timer = window.setTimeout(() => setIntroSettled(true), 1900);
+    else timer = window.setTimeout(() => setIntroSettled(true), portraitLoaded || !showPortrait ? 1900 : 5000);
     document.addEventListener('visibilitychange', settleWhenHidden);
     return () => {
       if (timer !== undefined) window.clearTimeout(timer);
       document.removeEventListener('visibilitychange', settleWhenHidden);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, portraitLoaded, showPortrait]);
 
   const reveal = (event: PointerEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--reveal-x', (event.clientX - rect.left) + 'px');
-    el.style.setProperty('--reveal-y', (event.clientY - rect.top) + 'px');
-    el.dataset.reveal = 'true';
+    const {clientX, clientY} = event;
+    if (revealFrame.current !== null) cancelAnimationFrame(revealFrame.current);
+    revealFrame.current = requestAnimationFrame(() => {
+      revealFrame.current = null;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--reveal-x', (clientX - rect.left) + 'px');
+      el.style.setProperty('--reveal-y', (clientY - rect.top) + 'px');
+      el.dataset.reveal = 'true';
+    });
   };
   const hideReveal = (event: PointerEvent<HTMLDivElement>) => {
+    if (revealFrame.current !== null) { cancelAnimationFrame(revealFrame.current); revealFrame.current = null; }
     event.currentTarget.dataset.reveal = 'false';
   };
 
@@ -84,15 +92,15 @@ export function Hero() {
           <motion.a className="pill-button pill-light" href="#contact" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.1, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>Let&apos;s talk <ArrowUpRight size={15} /></motion.a>
 <button className="pill-button pill-light" onClick={()=>window.dispatchEvent(new CustomEvent("portfolio-tool",{detail:"Resume"}))}>View resume ↗</button>
         </div>
-        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.22, duration: 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
+        <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: reduceMotion ? 0 : 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.22, duration: reduceMotion ? 0 : 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
       </div>
 
-      <motion.div className="portrait-column" initial={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
+      <div className="portrait-column">
         {showPortrait ? (
           <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
             {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
-            <img className="portrait-image" src="/images/sanjeev-profile.png" alt="Sanjeev Kesavan" loading="eager" decoding="auto" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
-            <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" src="/images/sanjeev-profile.png" alt="" draggable={false} /></div>
+            <img className="portrait-image" width={1280} height={1707} src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 330px, 477px" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
+            <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" width={1280} height={1707} src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 330px, 477px" alt="" draggable={false} /></div>
             
           </div>
         ) : (
@@ -106,7 +114,7 @@ export function Hero() {
         )}
         <div className="portrait-caption"><span>01 / COIMBATORE, INDIA</span><span>BE CSE · EXPECTED 2028</span></div>
         <span className="portrait-side-note">DIGITAL BUILDER <i>—</i> ALWAYS LEARNING</span>
-      </motion.div>
+      </div>
 
       <div className="hero-bottomline"><span>FULL STACK · CLOUD · DEVOPS · AI</span><span>01 <i /> 06</span></div>
     </section>
