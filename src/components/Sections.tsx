@@ -40,7 +40,7 @@ export function About() {
   );
 }
 
-export { Projects } from './ContinuousBlueprint';
+
 
 export function Experience() {
   const timelineRef = useRef<HTMLElement>(null);
@@ -103,4 +103,4 @@ export function Experience() {
 }
 
 
-export { Achievements } from './RecognitionMuseum';
+
