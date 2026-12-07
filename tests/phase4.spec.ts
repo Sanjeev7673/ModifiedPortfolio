@@ -34,6 +34,7 @@ for(const width of [320,390,768,1280]){
  await page.getByRole('button',{name:'MENU',exact:true}).click();
  await page.locator('#site-menu').getByRole('link',{name:/Projects/}).click();
  await expect(page).toHaveURL(/#projects$/);
+ await expect(page.locator('#projects')).toBeAttached();
  await expect.poll(async()=>page.evaluate(()=>{
  const section=document.querySelector('#projects')!,header=document.querySelector('.site-header')!;
  return section.getBoundingClientRect().top-header.getBoundingClientRect().bottom;
@@ -49,6 +50,9 @@ test('Phase 4 menu keyboard wrap and Escape restoration',async({page})=>{
  await trigger.focus();
  await page.keyboard.press('Enter');
  await expect(page.locator('#site-menu')).toBeVisible();
+ await expect(trigger).toHaveAttribute('aria-expanded','true');
+ await expect(page.locator('#site-menu')).toHaveAttribute('aria-hidden','false');
+ await expect.poll(()=>page.evaluate(()=>document.body.style.overflow)).toBe('hidden');
  await page.keyboard.press('Shift+Tab');
  await expect(page.locator('#site-menu a').last()).toBeFocused();
  await page.keyboard.press('Tab');
