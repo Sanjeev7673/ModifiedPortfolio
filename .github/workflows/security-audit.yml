@@ -1,9 +1,9 @@
 name: Security audit
 on:
   push:
-    branches: [review/rectify-final]
-    paths: ['.github/workflows/security-audit.yml']
-  workflow_dispatch:
+    branches:
+      - review/rectify-final
+  workflow_dispatch: {}
 permissions:
   contents: read
 jobs:
