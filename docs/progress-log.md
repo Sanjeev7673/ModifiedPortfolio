@@ -38,3 +38,9 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - CI lookup: [{"id":47762587260,"status":"queued","conclusion":null},{"id":47762587142,"status":"in_progress","conclusion":null}]. If empty, run ID not yet determined; retrieve by commit on resume.
 - Stage 2 deployed headers and exhaustive network inventory remain pending. Stage 3/4 broader accessibility, orientation, zoom and contrast pending. No application fix authorized by this diagnostic result yet.
 - Next: retrieve diagnostic CI, inspect geometry and focus logs, finish independent security/accessibility tests. Do not reopen Phase 2/3.
+
+## Targeted fixes — latest owner authorization
+- 0a6d332f195168639da58f7b076e67c9c046980c: SkillUniverse.css mobile grid minmax(0,1fr), child min-width 0 and overflow-wrap anywhere. Based on measured 320px overflow in expertise intro; causal fix not yet verified.
+- 1501513c790c8d3df9cfeaa90dd21ca143411203: Navbar.tsx menu listener useLayoutEffect instead of useEffect, to remove possible readiness gap. Based on existing cross-browser failures; exact root cause not established. Verification pending.
+- Owner requested immediate implementation without further approval prompts. Both fixes are separate commits; intermediate CI not awaited, diagnostic run still in progress when changes made. No production edits, dependencies or CSP changes.
+- CI lookup for second fix: [{"id":47763159651,"status":"in_progress"},{"id":47763159698,"status":"in_progress"}]. Next verify full suite and preview; revert any demonstrated regression. Remaining accessibility/security checks incomplete.
