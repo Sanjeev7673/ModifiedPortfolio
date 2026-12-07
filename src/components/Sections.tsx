@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight } from 'lucide-react';
-import { Globe } from './PortfolioTools';
+import { Globe } from './Globe';
 import { experience, profile } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
