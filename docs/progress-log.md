@@ -11,3 +11,16 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - MEASURED Lighthouse job 146436077784 medians mobile score 88, LCP 3172.3052ms, FCP 2763.074625ms, TBT 73.5ms, CLS 0.001587790144345822; desktop 100, 697.74755ms, 642.67505ms, 0ms, 0.001294962697536518. Individual samples not determined. Main JS 402.84/128.00 kB raw/gzip, CSS 94.79/21.44, GSAP 71.28/28.10, ScrollTrigger 44.09/18.29. No app changes; do not reopen performance.
 - Security jobs 146436078247 and 146436078047 passed; audit low, zero vulnerabilities reported; 37 source files zero pattern matches; mocked contact and GPU fallback passed. Deployed headers not tested.
 - Next: Stage 1 evidence register, then Stage 2 static security, Stage 3/4 diagnostics. Stage 5 application fixes only after demonstrated root cause and full suite. Stage 6 pending.
+
+## Stage 1 — evidence register
+- cf8b052 PortfolioTools.tsx: Explorer repeatedly closes audio contexts without application errors; instrumented browser test, not physical audio or heap leak proof.
+- 4a4331e PortfolioAssistant.tsx: JARVIS ignores stale video reply after close/reopen; mocked lifecycle.
+- f8ed233 PortfolioAssistant.tsx: speech cancellation lifecycle; mocked speech.
+- 1bf89a2 PortfolioTools.tsx: Explorer immediately reopens real Search, preserves same-tick reopen, rapid Ctrl+K; browser tests and 20/20 stress in run 47761282948.
+- a7ef1cb App.tsx: first available header click, portfolio-tool event after readiness; pre-readiness synthetic event not verified.
+- 2cdcceb PortfolioTools.tsx: Escape focus restoration browser test.
+- 9685824 RecognitionMuseum.tsx, 505ee12 ContinuousBlueprint.tsx: rel attributes source inspected; exhaustive runtime link check pending.
+- 504f220 Contact.tsx: mocked required fields/email/honeypot/duplicate POST count 1, jobs 146436078247/146436078047.
+- Earlier portrait dimensions/opacity and component extraction are implemented, benefit unproven. No Phase 2/3 application changes. d9201c8 workflow CLS reporting measured, not app performance improvement.
+- Stage 0 additional evidence: 320px Firefox/WebKit expertise-section overflow 10px, section-shell and universe-intro 29px; root cause not determined. Portrait files reported by ls -lh: 102K (1280), 38K (640), rounded.
+- Next Stage 2. Exact independent workflow headSha and all individual Lighthouse samples remain BLOCKED by available evidence.
