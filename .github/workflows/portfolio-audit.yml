@@ -29,3 +29,7 @@ jobs:
           node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.categories))console.log(k,v.score)"
           node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.audits)){if(v.score!==null&&v.score<1)console.log(k, v.score, v.displayValue||'', JSON.stringify(v.details?.items?.slice(0,5)||[]).slice(0,1800))}"
           node -e "const r=require('./lighthouse.json');for(const [k,v] of Object.entries(r.audits))if(/lcp|largest-contentful|network-requests|image-delivery/.test(k))console.log(k,JSON.stringify(v.details||{}).slice(0,8000))"
+          for i in 2 3; do
+            npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=./lighthouse-$i.json
+          done
+          node -e "const rs=['lighthouse.json','lighthouse-2.json','lighthouse-3.json'].map(f=>require('./'+f));for(const key of ['largest-contentful-paint','first-contentful-paint','total-blocking-time'])console.log('median',key,rs.map(r=>r.audits[key].numericValue).sort((a,b)=>a-b)[1]);console.log('median performance',rs.map(r=>r.categories.performance.score).sort((a,b)=>a-b)[1])"
