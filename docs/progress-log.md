@@ -24,3 +24,10 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - Earlier portrait dimensions/opacity and component extraction are implemented, benefit unproven. No Phase 2/3 application changes. d9201c8 workflow CLS reporting measured, not app performance improvement.
 - Stage 0 additional evidence: 320px Firefox/WebKit expertise-section overflow 10px, section-shell and universe-intro 29px; root cause not determined. Portrait files reported by ls -lh: 102K (1280), 38K (640), rounded.
 - Next Stage 2. Exact independent workflow headSha and all individual Lighthouse samples remain BLOCKED by available evidence.
+
+## Stage 2 — partial; remaining checks BLOCKED/PENDING
+- READ FROM CODE vercel.json:5–20: nosniff, strict-origin-when-cross-origin, DENY, camera=(), geolocation=(), microphone=(self). CSP absent from config; no enforcement change. Live preview headers not determined; do not infer from config.
+- READ FROM CODE src/components/Globe.tsx:3 canvas.getContext('2d'); Globe is not WebGPU. Mocked JARVIS GPU fallback passed in both security jobs.
+- READ FROM CODE security-audit.yml:18 audit low; main audit high. No explicit dev omission; effective npm configuration not determined. Patterns line 23: private key headers, GitHub tokens, AWS AKIA, sk-prefixed tokens, quoted API key/secret/token assignments. Scope line 24 onward: src TS/TSX/JS/JSX/CSS plus index.html, vercel.json, package.json, public/jarvis-worker.js. No git history/dist/non-source sweep.
+- Previously measured attempted hosts: fonts.googleapis.com (fonts), esm.run (local AI module CDN), formspree.io (mock contact), i.ytimg.com (video image), www.youtube-nocookie.com and www.youtube.com (video). Not exhaustive; initiator-level inventory and all-anchor runtime check pending.
+- Next: finish Stage 2 live headers if accessible, then Stage 3/4 test-only diagnostics. No application changes made. Docs commits may trigger CI; run IDs not yet determined.
