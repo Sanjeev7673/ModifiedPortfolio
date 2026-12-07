@@ -91,8 +91,8 @@ export function Hero() {
         {showPortrait ? (
           <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
             {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
-            <img className="portrait-image" src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 650px" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
-            <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 100vw, 650px" alt="" draggable={false} /></div>
+            <img className="portrait-image" src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 330px, 477px" alt="Sanjeev Kesavan" loading="eager" decoding="async" fetchPriority="high" onLoad={() => setPortraitLoaded(true)} onError={() => setPortraitError(true)} />
+            <div className="portrait-colour-layer" aria-hidden="true"><img className="portrait-image portrait-colour" src="/images/sanjeev-profile-1280.webp" srcSet="/images/sanjeev-profile-640.webp 640w, /images/sanjeev-profile-1280.webp 1280w" sizes="(max-width: 767px) 330px, 477px" alt="" draggable={false} /></div>
             
           </div>
         ) : (
