@@ -1,0 +1,83 @@
+name: Security audit
+on:
+  push:
+    branches: [review/rectify-final]
+    paths: ['.github/workflows/security-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --audit-level=low
+      - name: Source-only secret and external link scan
+        run: |
+          python - <<'PY'
+          import pathlib,re
+          patterns=[r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----',r'gh[pousr]_[A-Za-z0-9]{30,}',r'AKIA[A-Z0-9]{16}',r'sk-[A-Za-z0-9_-]{24,}',r'(?i)(?:api[_-]?key|secret|token)\s*[:=]\s*["\x27][A-Za-z0-9_+/=-]{20,}']
+          paths=[p for p in pathlib.Path('src').rglob('*') if p.suffix in ('.ts','.tsx','.js','.jsx','.css')]
+          paths += [pathlib.Path(x) for x in ('index.html','vercel.json','package.json','public/jarvis-worker.js')]
+          hits=0
+          for p in paths:
+            for n,line in enumerate(p.read_text().splitlines(),1):
+              if any(re.search(q,line) for q in patterns):
+                print(f'Potential secret: {p}:{n} (value withheld)');hits+=1
+              for tag in re.findall(r'<a\b[^>]*>',line):
+                if re.search(r'target=["\x27]_blank',tag) and not all(x in tag for x in ('noopener','noreferrer')):
+                  print(f'External link review: {p}:{n}')
+          print(f'Scanned {len(paths)} source files; {hits} potential secret matches')
+          PY
+      - run: npx --no-install tsc -b
+      - run: npx playwright install --with-deps chromium
+      - name: Mocked contact and network host audit
+        env:
+          VITE_CONTACT_FORM_ENDPOINT: https://formspree.io/f/security-audit-mock
+        run: |
+          npm run build
+          npm run preview -- --host 127.0.0.1 --port 4173 &
+          node --input-type=module <<'JS'
+          import {chromium} from '@playwright/test';
+          import assert from 'node:assert/strict';
+          for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:4173')).ok)break}catch{}await new Promise(r=>setTimeout(r,1000))}
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage({reducedMotion:'reduce'});
+            const hosts=new Set();let posts=0;
+            page.on('request',r=>{const u=new URL(r.url());if(u.protocol==='https:')hosts.add(u.hostname)});
+            await page.route('**/*',async route=>{
+              const u=new URL(route.request().url());
+              if(u.hostname==='formspree.io'){posts++;await new Promise(r=>setTimeout(r,500));return route.fulfill({status:200,contentType:'application/json',body:'{}',headers:{'access-control-allow-origin':'*'}})}
+              if(u.hostname!=='127.0.0.1')return route.abort();
+              if(/\.(pdf|zip)$/i.test(u.pathname)||/credential|certificate|offer-letter|recognition/i.test(u.pathname)&&/\.(webp|png|jpe?g)$/i.test(u.pathname))return route.abort();
+              return route.continue();
+            });
+            await page.goto('http://127.0.0.1:4173');
+            const form=page.locator('form.contact-form');
+            await form.waitFor();
+            await form.locator('button[type=submit]').click();
+            assert.equal(posts,0);
+            await form.locator('[name=name]').fill('Audit test');
+            await form.locator('[name=email]').fill('invalid');
+            await form.locator('[name=message]').fill('Mock only');
+            await form.locator('button[type=submit]').click();
+            assert.equal(posts,0);
+            await form.locator('[name=email]').fill('audit@example.invalid');
+            await form.locator('[name=_gotcha]').evaluate(e=>e.value='bot');
+            await form.evaluate(e=>e.requestSubmit());
+            await page.waitForTimeout(200);
+            assert.equal(posts,0);
+            await form.locator('[name=_gotcha]').evaluate(e=>e.value='');
+            await form.evaluate(e=>{e.requestSubmit();e.requestSubmit()});
+            await page.waitForTimeout(1500);
+            assert.equal(posts,1);
+            console.log('PASS: required fields, email, honeypot, duplicate submission; mocked POST count',posts);
+            console.log('Observed attempted HTTPS hosts (external requests blocked or mocked):', [...hosts].sort().join(', '));
+            console.log('Video and AI initialization not exercised by this test.');
+          } finally {await browser.close()}
+          JS
