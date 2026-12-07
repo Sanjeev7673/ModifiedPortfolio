@@ -95,7 +95,7 @@ export function Hero() {
         <motion.a className="hero-scroll" href="#about" initial={{ opacity: 1, y: reduceMotion ? 0 : 9 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.22, duration: reduceMotion ? 0 : 0.45 }}>MEET THE BUILDER <ArrowDown size={13} /></motion.a>
       </div>
 
-      <motion.div className="portrait-column" initial={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0 0 0)' }} transition={{ delay: reduceMotion ? 0 : 0.28, duration: reduceMotion ? 0 : 1.15, ease: [0.22, 1, 0.36, 1] }}>
+      <div className="portrait-column">
         {showPortrait ? (
           <div className={`portrait-image-frame portrait-reveal ${portraitLoaded ? 'is-loaded' : ''}`} onPointerMove={reveal} onPointerDown={reveal} onPointerLeave={hideReveal} onPointerCancel={hideReveal} onPointerUp={event => { if (event.pointerType !== 'mouse') hideReveal(event); }}>
             {/* Replace public/images/sanjeev-profile.png with your portrait and keep this filename. */}
@@ -114,7 +114,7 @@ export function Hero() {
         )}
         <div className="portrait-caption"><span>01 / COIMBATORE, INDIA</span><span>BE CSE · EXPECTED 2028</span></div>
         <span className="portrait-side-note">DIGITAL BUILDER <i>—</i> ALWAYS LEARNING</span>
-      </motion.div>
+      </div>
 
       <div className="hero-bottomline"><span>FULL STACK · CLOUD · DEVOPS · AI</span><span>01 <i /> 06</span></div>
     </section>
