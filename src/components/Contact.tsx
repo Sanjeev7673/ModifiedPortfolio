@@ -1,3 +1,4 @@
+import {VisitorCounter} from './VisitorCounter';
 import { useState, useRef, type FormEvent } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
@@ -94,6 +95,7 @@ export function Contact() {
           <div className="footer-status"><p>STUDYING</p><span>BE Computer Science &amp; Engineering</span><span>SNS College of Technology</span><span>Expected graduation · April 2028</span></div>
         </div>
         <div className="footer-bottom"><a className="footer-mark" href="#home">SK<span>.</span></a><span>© {new Date().getFullYear()} Sanjeev Kesavan</span><span>BUILT WITH CURIOSITY IN COIMBATORE</span><a href="#home">Back to top ↑</a></div>
+        <VisitorCounter/>
       </div>
     </footer>
   );
