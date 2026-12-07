@@ -14,12 +14,16 @@ jobs:
         with:
           persist-credentials: false
       - run: npm install --no-audit --no-fund
+      - name: Report resolved lockfile
+        run: |
+          node -e "console.log('LOCKFILE_BASE64='+require('fs').readFileSync('package-lock.json').toString('base64'))"
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Lighthouse
         if: always()
         run: |
           npm run build
+          ls -lh dist/images/sanjeev-profile-*.webp
           npm run preview -- --host 127.0.0.1 --port 4173 &
           npx --yes wait-on@8.0.3 http://127.0.0.1:4173
           npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./lighthouse.json
