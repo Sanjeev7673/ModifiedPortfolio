@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent } from 'react';
+import { useEffect, useState, useRef, type PointerEvent } from 'react';
 import './PortraitReveal.css';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
@@ -10,6 +10,8 @@ export function Hero() {
   const [introSettled, setIntroSettled] = useState(false);
   const [portraitError, setPortraitError] = useState(false);
   const [portraitLoaded, setPortraitLoaded] = useState(false);
+  const revealFrame = useRef<number | null>(null);
+  useEffect(() => () => { if (revealFrame.current !== null) cancelAnimationFrame(revealFrame.current); }, []);
   const reduceMotion = useReducedMotion();
   const showPortrait = __PROFILE_IMAGE_AVAILABLE__ && !portraitError;
 
@@ -40,12 +42,18 @@ export function Hero() {
 
   const reveal = (event: PointerEvent<HTMLDivElement>) => {
     const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty('--reveal-x', (event.clientX - rect.left) + 'px');
-    el.style.setProperty('--reveal-y', (event.clientY - rect.top) + 'px');
-    el.dataset.reveal = 'true';
+    const {clientX, clientY} = event;
+    if (revealFrame.current !== null) cancelAnimationFrame(revealFrame.current);
+    revealFrame.current = requestAnimationFrame(() => {
+      revealFrame.current = null;
+      const rect = el.getBoundingClientRect();
+      el.style.setProperty('--reveal-x', (clientX - rect.left) + 'px');
+      el.style.setProperty('--reveal-y', (clientY - rect.top) + 'px');
+      el.dataset.reveal = 'true';
+    });
   };
   const hideReveal = (event: PointerEvent<HTMLDivElement>) => {
+    if (revealFrame.current !== null) { cancelAnimationFrame(revealFrame.current); revealFrame.current = null; }
     event.currentTarget.dataset.reveal = 'false';
   };
 
