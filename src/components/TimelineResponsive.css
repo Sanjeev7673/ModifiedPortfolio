@@ -1,16 +1,1 @@
-@media (max-width: 767px) {
-  #experience .timeline-row { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:12px; row-gap:12px; align-items:start; }
-  #experience .timeline-row .timeline-year { grid-column:1; grid-row:1; font-size:clamp(36px,11vw,64px); line-height:1; margin:0; transform:none!important; }
-  #experience .timeline-row .timeline-body { grid-column:1 / -1; grid-row:2; min-width:0; width:auto; margin:0; }
-  #experience .timeline-row .timeline-body h3 { overflow-wrap:anywhere; }
-  #experience .timeline-row .timeline-count { grid-column:2; grid-row:1; position:static; justify-self:end; }
-  #experience .timeline-row .timeline-progress-rule { grid-column:1 / -1; }
-}
-
-@media(max-width:767px){
- .site-header .header-local-clock{display:none}
- .site-header .compact-theme{right:max(12px,env(safe-area-inset-right));}
- .jar-widget{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));}
- .jar-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow:auto;}
- .pt-particles{display:none}
-}
+/* Mobile timeline and safe-area rules consolidated in src/theme.css. */
