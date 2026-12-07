@@ -480,3 +480,7 @@ body,#root,button,input,textarea,select{font-family:var(--display-font)}
  .jar-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow:auto;}
  .pt-particles{display:none;}
 }
+
+/* Keyboard focus must not be clipped by the menu entrance transition. */
+.menu-overlay.is-open:focus-within{clip-path:inset(0);transition:none;}
+@media(prefers-reduced-motion:reduce){.menu-overlay,.menu-overlay .menu-link-list a{transition:none!important;}}
