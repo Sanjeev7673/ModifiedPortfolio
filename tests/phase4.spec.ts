@@ -95,3 +95,14 @@ test('Phase 4 rendered external blank link protection',async({page})=>{
  expect(result.length).toBeGreaterThan(0);
  expect(result.filter(a=>!a.noopener||!a.noreferrer)).toEqual([]);
 });
+
+for(const width of [320,390,767]){
+ test('Mobile screenshot regression '+width,async({page})=>{
+  await page.setViewportSize({width,height:844});await page.goto('/');await expect(page.locator('#contact')).toBeAttached();
+  await expect(page.locator('.header-local-clock')).toBeHidden();
+  await page.locator('#experience').scrollIntoViewIfNeeded();
+  await expect(page.locator('.compact-theme')).toBeVisible();
+  const rows=await page.locator('#experience .timeline-row').evaluateAll(nodes=>nodes.map(n=>{const y=n.querySelector('.timeline-year')!.getBoundingClientRect(),b=n.querySelector('.timeline-body')!.getBoundingClientRect();return b.top-y.bottom}));
+  expect(rows.length).toBeGreaterThan(0);for(const gap of rows)expect(gap).toBeGreaterThanOrEqual(0);
+ });
+}
