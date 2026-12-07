@@ -67,7 +67,9 @@ test('Explorer repeatedly closes audio contexts without application errors',asyn
  });
  await page.goto('/');
  for(let i=0;i<3;i++){
-  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'})));
+  const settings=page.getByRole('button',{name:'Recruiter and accessibility settings'});
+  await expect(settings).toBeEnabled();
+  await settings.click();
   const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
   await expect(dialog).toBeVisible();
   await dialog.getByRole('checkbox',{name:'Interaction sounds'}).check();
@@ -90,13 +92,17 @@ test('Explorer navigation starts a sound and closes its context',async({page})=>
   }});
  });
  await page.goto('/');
- await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'})));
+ const settings=page.getByRole('button',{name:'Recruiter and accessibility settings'});
+  await expect(settings).toBeEnabled();
+  await settings.click();
  const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
  await dialog.getByRole('checkbox',{name:'Interaction sounds'}).check();
  await dialog.getByRole('button',{name:'Navigate',exact:true}).click();
  await dialog.getByRole('button',{name:'Close explorer'}).click();
  await expect.poll(()=>page.evaluate(()=>(window as any).__audioEvents)).toEqual(['create','start','close']);
- await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Navigate'})));
+ const search=page.getByRole('button',{name:'Search portfolio'});
+ await expect(search).toBeEnabled();
+ await search.click();
  await dialog.getByRole('button',{name:'home ↗',exact:true}).click();
  await expect(dialog).not.toBeVisible();
  await expect.poll(()=>page.evaluate(()=>(window as any).__audioEvents)).toEqual(['create','start','close','create','start','close']);
