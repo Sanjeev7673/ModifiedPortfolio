@@ -50,3 +50,26 @@ for(const width of [320,375,390,412,430,767]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  });
 }
+
+for(const [width,height] of [[390,844],[844,390],[768,1024],[1024,768]]){
+ test.describe('touch layout '+width+'x'+height,()=>{
+  test.use({viewport:{width,height},hasTouch:true});
+  test('section geometry and mobile menu',async({page},info)=>{
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await page.goto('/');
+   for(const id of ['home','about','expertise','projects','experience','recognition','contact']){
+    const section=page.locator('#'+id);
+    await expect(section).toBeAttached();
+    await section.scrollIntoViewIfNeeded();
+    const b=await section.boundingBox();
+    expect(b).not.toBeNull();
+    expect(b!.width).toBeLessThanOrEqual(width+2);
+    await info.attach(id,{body:await page.screenshot(),contentType:'image/png'});
+   }
+   await page.getByRole('button',{name:'MENU',exact:true}).tap();
+   await expect(page.locator('#site-menu')).toBeVisible();
+   await page.locator('#site-menu').getByRole('link',{name:/Projects/}).tap();
+   await expect(page).toHaveURL(/#projects$/);
+  });
+ });
+}
