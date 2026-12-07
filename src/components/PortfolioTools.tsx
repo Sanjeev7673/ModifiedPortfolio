@@ -9,8 +9,11 @@ type Mode=typeof modes[number];
 import {answer} from './portfolioAnswers';
 import {Globe} from './Globe';
 export {Globe} from './Globe';
-export function PortfolioTools(){const [mode,M]=useState<Mode>('Navigate'),[open,O]=useState(false),[query,Q]=useState(''),[quiet,B]=useState(true),[recruit,K]=useState(false),[particles,P]=useState(true);const dialog=useRef<HTMLDialogElement>(null),progress=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLElement>(null);const audio=useRef<AudioContext|null>(null);
-function tone(){if(quiet)return;try{const a=audio.current??(audio.current=new AudioContext());void a.resume();const o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.setValueAtTime(.025,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.09);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch{}}
+export function PortfolioTools(){const [mode,M]=useState<Mode>('Navigate'),[open,O]=useState(false),[query,Q]=useState(''),[quiet,B]=useState(true),[recruit,K]=useState(false),[particles,P]=useState(true);const dialog=useRef<HTMLDialogElement>(null),progress=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLElement>(null);const audio=useRef<AudioContext|null>(null);const nodes=useRef(new Set<{o:OscillatorNode;g:GainNode}>());
+function releaseAudio(){for(const {o,g} of nodes.current){o.onended=null;try{o.stop()}catch{}o.disconnect();g.disconnect()}nodes.current.clear();const a=audio.current;audio.current=null;if(a&&a.state!=='closed')void a.close().catch(()=>{})}
+useEffect(()=>()=>releaseAudio(),[]);
+useEffect(()=>{if(!open||quiet)releaseAudio()},[open,quiet]);
+function tone(){if(quiet)return;try{const a=audio.current??(audio.current=new AudioContext());void a.resume().catch(()=>{});const o=a.createOscillator(),g=a.createGain();o.frequency.value=520;g.gain.setValueAtTime(.025,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.09);const pair={o,g};nodes.current.add(pair);o.onended=()=>{o.disconnect();g.disconnect();nodes.current.delete(pair)};o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.1)}catch{}}
 
 useEffect(()=>{const handler=(e:Event)=>{const m=(e as CustomEvent<Mode>).detail;if(modes.includes(m)){if(!dialog.current?.open && document.activeElement instanceof HTMLElement)trigger.current=document.activeElement;M(m);Q('');O(true)}};window.addEventListener('portfolio-tool',handler);return()=>window.removeEventListener('portfolio-tool',handler)},[]);
 useEffect(()=>{const d=dialog.current;if(open&&d&&!d.open)d.showModal();else if(!open&&d?.open)d.close()},[open]);
