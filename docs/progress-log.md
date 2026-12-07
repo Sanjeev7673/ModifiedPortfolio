@@ -44,3 +44,9 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - 1501513c790c8d3df9cfeaa90dd21ca143411203: Navbar.tsx menu listener useLayoutEffect instead of useEffect, to remove possible readiness gap. Based on existing cross-browser failures; exact root cause not established. Verification pending.
 - Owner requested immediate implementation without further approval prompts. Both fixes are separate commits; intermediate CI not awaited, diagnostic run still in progress when changes made. No production edits, dependencies or CSP changes.
 - CI lookup for second fix: [{"id":47763159651,"status":"in_progress"},{"id":47763159698,"status":"in_progress"}]. Next verify full suite and preview; revert any demonstrated regression. Remaining accessibility/security checks incomplete.
+
+## Screenshot follow-up / Stage 5
+- Run 47763159698: security passed, browser 121/123, stress 20/20. Firefox and WebKit original menu wrap failed; readiness diagnostic passed. Mobile overflow passed. Production screenshot showed old timeline and header overlap; review src/theme.css already stacks timeline and hides header clock at <=767px. Existing hero clock retained.
+- 7b09c69503044139faff81661199cf83e495a086 Navbar synchronous menu toggle via existing flushSync; timing hypothesis, not verified.
+- 5acb2c144c117e879cdc275232002d271c02c9f2 adds mobile screenshot regression assertions at 320/390/767 (clock hidden, theme visible, timeline year/body separation), original tests unchanged. Expected 132 tests. CI [{"id":47769178581,"status":"in_progress"},{"id":47769178632,"status":"in_progress"}].
+- Next verify CI and Vercel preview then publish only after approved verification gate. No production change yet. Broader Stage 2–4 and Stage 6 checks remain incomplete.
