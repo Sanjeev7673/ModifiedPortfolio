@@ -18,6 +18,16 @@ jobs:
       - run: npx --no-install tsc -b
       - run: npm audit --audit-level=high
       - run: npm run test:e2e
+      - name: Upload failed lifecycle diagnostics (portfolio only)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-lifecycle-failures
+          path: |
+            test-results/lifecycle-*/trace.zip
+            test-results/lifecycle-*/test-failed-*.png
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Lighthouse
         if: always()
         run: |
