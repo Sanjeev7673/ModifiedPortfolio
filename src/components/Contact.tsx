@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useRef, type FormEvent } from 'react';
 import { motion, type Variants } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data/portfolio';
@@ -36,15 +36,20 @@ export function Contact() {
   }
 
   const [sending,setSending]=useState(false);
+  const inFlight=useRef(false);
   const [feedback,setFeedback]=useState<{ok:boolean;text:string}|null>(null);
   async function sendMessage(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if(sending)return;
+    if(inFlight.current)return;
     const form=event.currentTarget;
+    if(!form.reportValidity())return;
     const data=new FormData(form);
+    if(String(data.get('_gotcha')??'').trim())return;
+    if(!String(data.get('name')??'').trim()||!String(data.get('message')??'').trim()){setFeedback({ok:false,text:'Please enter your name and message.'});return;}
     const endpoint=import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
     setFeedback(null);
     if(!endpoint){setFeedback({ok:false,text:'Direct messaging is not configured yet. Please use Email me.'});return;}
+    inFlight.current=true;
     setSending(true);
     const controller=new AbortController();
     const timer=window.setTimeout(()=>controller.abort(),20000);
@@ -54,7 +59,7 @@ export function Contact() {
       form.reset();
       setFeedback({ok:true,text:'Message submitted successfully. Thank you for reaching out!'});
     }catch{setFeedback({ok:false,text:controller.signal.aborted?'Request timed out. Please try again or email me directly.':'Could not send your message. Please try again or use Email me.'});}
-    finally{window.clearTimeout(timer);setSending(false);}
+    finally{window.clearTimeout(timer);inFlight.current=false;setSending(false);}
   }
 
   return (
@@ -84,7 +89,7 @@ export function Contact() {
         </div>
 
         <div className="footer-grid">
-          <div className="footer-group footer-work"><p>ELSEWHERE</p><a href={profile.github} target="_blank" rel="noreferrer"><Github size={14} /> GitHub <ArrowUpRight size={12} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={14} /> LinkedIn <ArrowUpRight size={12} /></a><a href={`mailto:${profile.email}`}><Mail size={14} /> Email <ArrowUpRight size={12} /></a></div>
+          <div className="footer-group footer-work"><p>ELSEWHERE</p><a href={profile.github} target="_blank" rel="noopener noreferrer"><Github size={14} /> GitHub <ArrowUpRight size={12} /></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Linkedin size={14} /> LinkedIn <ArrowUpRight size={12} /></a><a href={`mailto:${profile.email}`}><Mail size={14} /> Email <ArrowUpRight size={12} /></a></div>
           <div className="footer-group"><p>NAVIGATE</p><div className="footer-nav">{footerLinks.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}</div></div>
           <div className="footer-status"><p>STUDYING</p><span>BE Computer Science &amp; Engineering</span><span>SNS College of Technology</span><span>Expected graduation · April 2028</span></div>
         </div>
