@@ -1,0 +1,73 @@
+import {test,expect} from '@playwright/test';
+
+test.beforeEach(async ({page})=>{
+ await page.route('**/*',route=>{
+  const u=new URL(route.request().url());
+  if(route.request().resourceType()==='image'||/\.(pdf|zip)$/i.test(u.pathname)||!['localhost','127.0.0.1'].includes(u.hostname))return route.abort();
+  return route.continue();
+ });
+});
+
+test('JARVIS ignores a stale video reply after close and reopen',async({page})=>{
+ await page.addInitScript(()=>{
+  window.addEventListener('intro-film-command',e=>{
+   e.stopImmediatePropagation();
+   const reply=(e as CustomEvent).detail.reply;
+   (window as any).__lateReply=reply;
+  },true);
+ });
+ await page.goto('/');
+ await page.getByRole('button',{name:'Activate JARVIS'}).click();
+ const input=page.getByRole('textbox',{name:'Type a JARVIS command'});
+ await input.fill('Play video');
+ await page.getByRole('button',{name:'Send command'}).click();
+ await expect.poll(()=>page.evaluate(()=>typeof (window as any).__lateReply)).toBe('function');
+ await page.locator('.jar-panel').getByRole('button',{name:'Close JARVIS'}).click();
+ await page.getByRole('button',{name:'Activate JARVIS'}).click();
+ await input.fill('What are his skills?');
+ await page.getByRole('button',{name:'Send command'}).click();
+ await expect(page.getByText('Instant portfolio guide')).toBeVisible();
+ await page.evaluate(()=>(window as any).__lateReply(true));
+ await expect(page.getByText('The personal film is playing.',{exact:true})).toHaveCount(0);
+ await expect(page.getByText('The video is not ready or did not confirm the command. Please use its controls.',{exact:true})).toHaveCount(0);
+});
+
+test('JARVIS cancels speech on close',async({page})=>{
+ await page.addInitScript(()=>{
+  (window as any).__speech={cancel:0,speak:0};
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{
+   cancel:()=>{(window as any).__speech.cancel++},speak:()=>{(window as any).__speech.speak++},resume:()=>{},getVoices:()=>[]
+  }});
+  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:class{constructor(public text:string){}}});
+ });
+ await page.goto('/');
+ await page.getByRole('button',{name:'Activate JARVIS'}).click();
+ await page.getByRole('button',{name:'Enable spoken replies'}).click();
+ await expect.poll(()=>page.evaluate(()=>(window as any).__speech.speak)).toBe(1);
+ const before=await page.evaluate(()=>(window as any).__speech.cancel);
+ await page.locator('.jar-panel').getByRole('button',{name:'Close JARVIS'}).click();
+ await expect.poll(()=>page.evaluate(()=>(window as any).__speech.cancel)).toBeGreaterThan(before);
+});
+
+test('Explorer repeatedly closes audio contexts without application errors',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource|ERR_|Load failed|blocked|NetworkError/i.test(m.text()))errors.push(m.text())});
+ await page.addInitScript(()=>{
+  const Original=window.AudioContext;
+  (window as any).__contexts=[];
+  if(Original)Object.defineProperty(window,'AudioContext',{configurable:true,value:class extends Original{constructor(){super();(window as any).__contexts.push(this)}}});
+ });
+ await page.goto('/');
+ for(let i=0;i<3;i++){
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('portfolio-tool',{detail:'Settings'})));
+  const dialog=page.getByRole('dialog',{name:'Portfolio explorer'});
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('checkbox',{name:'Interaction sounds'}).check();
+  await dialog.getByRole('button',{name:'Navigate',exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>(window as any).__contexts.length)).toBe(i+1);
+  await dialog.getByRole('button',{name:'Close explorer'}).click();
+  await expect.poll(()=>page.evaluate(()=>(window as any).__contexts.every((c:AudioContext)=>c.state==='closed'))).toBe(true);
+ }
+ expect(errors).toEqual([]);
+});
