@@ -1,7 +1,7 @@
 name: Portfolio audit
 on:
   push:
-    branches: [review/final-audit-rectifications]
+    branches: [review/final-audit-rectifications, review/rectify-final]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx --no-install tsc -b
       - run: npm audit --audit-level=high
       - run: npm run test:e2e
       - name: Lighthouse
@@ -32,3 +33,7 @@ jobs:
             npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --chrome-flags="--headless --no-sandbox" --only-categories=performance --output=json --output-path=./lighthouse-$i.json
           done
           node -e "const rs=['lighthouse.json','lighthouse-2.json','lighthouse-3.json'].map(f=>require('./'+f));for(const key of ['largest-contentful-paint','first-contentful-paint','total-blocking-time'])console.log('median',key,rs.map(r=>r.audits[key].numericValue).sort((a,b)=>a-b)[1]);console.log('median performance',rs.map(r=>r.categories.performance.score).sort((a,b)=>a-b)[1])"
+          for i in 1 2 3; do
+            npx --yes lighthouse@12.6.0 http://127.0.0.1:4173 --preset=desktop --chrome-flags="--headless --no-sandbox" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path=./desktop-$i.json
+          done
+          node -e "const rs=[1,2,3].map(i=>require('./desktop-'+i+'.json'));for(const key of ['largest-contentful-paint','first-contentful-paint','total-blocking-time'])console.log('desktop median',key,rs.map(r=>r.audits[key].numericValue).sort((a,b)=>a-b)[1]);console.log('desktop median performance',rs.map(r=>r.categories.performance.score).sort((a,b)=>a-b)[1]);console.log('desktop LCP breakdown',JSON.stringify(rs[0].audits['largest-contentful-paint-element']?.details||{}))"
