@@ -34,3 +34,19 @@ test('JARVIS answers without WebGPU',async({page})=>{
  await expect(page.getByText('Local AI unavailable. Showing portfolio information instead.')).toBeVisible();
  await expect(page.getByText('Instant portfolio guide')).toBeVisible();
 });
+
+for(const width of [320,375,390,412,430,767]){
+ test('mobile timeline geometry '+width,async({page})=>{
+  await page.setViewportSize({width,height:850});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await expect(page.locator('#experience .timeline-row').first()).toBeAttached();
+  for(const row of await page.locator('#experience .timeline-row').all()){
+   const year=await row.locator('.timeline-year').boundingBox();
+   const body=await row.locator('.timeline-body').boundingBox();
+   expect(year).not.toBeNull();expect(body).not.toBeNull();
+   expect(year!.y+year!.height).toBeLessThanOrEqual(body!.y+1);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ });
+}
