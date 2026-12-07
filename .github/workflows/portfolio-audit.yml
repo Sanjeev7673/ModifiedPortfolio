@@ -13,10 +13,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Resolve patched Sharp lockfile
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact sharp@0.35.6 --no-audit --no-fund
+          echo "LOCKFILE_BASE64=$(base64 -w0 package-lock.json)"
       - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm audit --audit-level=high
-        continue-on-error: true
       - run: npm run test:e2e
       - name: Lighthouse
         if: always()
