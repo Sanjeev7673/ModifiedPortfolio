@@ -56,3 +56,8 @@ Scope: review/rectify-final only. Phase 2 and 3 closed; do not reopen. No produc
 - f94a971878e19e2b480c5ff015f2397088b2308d Navbar hash navigation waits up to 10s for lazy target, then scrolls; verified by code only, pending CI.
 - d9f3c4288191bf07e49e37f2f7f64c3af8fd96ed tests wait for target attachment and menu expanded/aria-hidden/body lock readiness. Existing focus and geometry assertions retained. This is a test synchronization correction, not proof of keyboard defect resolution. CI [{"id":47770310387,"status":"in_progress"},{"id":47770310274,"status":"in_progress"}].
 - Next verify new suite, then production per approval; broader checks remain incomplete.
+
+## Keyboard follow-up
+- 47770335736: 128/132, stress 20/20, security pass. Three failures were test locator error (MENU renamed CLOSE); fourth WebKit diagnostic focus failure. Anchor tests passed.
+- 5ea8a67f8517be55652029c74300fc0f32a7e975 stable trigger locator with accessible name assertion; no assertion removed.
+- 97de8263b52872850c7cd8df99cbc775bd051f7f explicit capture-phase Tab cycle; fcd60df2dfd33cb13ddfb5333571b9f328a596c0 keyboard focus clip prevention and reduced-motion menu transition suppression. Focus clipping hypothesis pending verification. Normal pointer animation preserved. CI [{"id":47776077708,"status":"queued"},{"id":47776077704,"status":"in_progress"}]. Production unchanged.
