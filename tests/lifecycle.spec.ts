@@ -149,3 +149,43 @@ test('Explorer preserves same-tick reopen request',async({page})=>{
  await expect(dialog).toBeVisible();
  await expect(dialog.getByRole('button',{name:'home ↗',exact:true})).toBeVisible();
 });
+
+test('Explorer Escape closes and restores trigger focus',async({page})=>{
+ await page.goto('/');
+ const trigger=page.getByRole('button',{name:'Search portfolio'});
+ const dialog=page.locator('dialog.pt-dialog');
+ await trigger.click();
+ await expect(dialog).toHaveJSProperty('open',true);
+ await page.keyboard.press('Escape');
+ await expect(dialog).toHaveJSProperty('open',false);
+ await expect(trigger).toBeFocused();
+});
+
+test('Explorer Escape closes twice across repeated cycles',async({page})=>{
+ await page.goto('/');
+ const trigger=page.getByRole('button',{name:'Search portfolio'});
+ const dialog=page.locator('dialog.pt-dialog');
+ for(let i=0;i<2;i++){
+  await trigger.click();
+  await expect(dialog).toHaveJSProperty('open',true);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveJSProperty('open',false);
+  await expect(trigger).toBeFocused();
+ }
+});
+
+test('Explorer Ctrl+K opens closes and rapidly reopens',async({page})=>{
+ await page.goto('/');
+ const trigger=page.getByRole('button',{name:'Search portfolio'});
+ const dialog=page.locator('dialog.pt-dialog');
+ await trigger.focus();
+ await page.keyboard.press('Control+k');
+ await expect(dialog).toHaveJSProperty('open',true);
+ await page.keyboard.press('Control+k');
+ await page.keyboard.press('Control+k');
+ await expect(dialog).toHaveJSProperty('open',true);
+ await expect(dialog.getByRole('button',{name:'home ↗',exact:true})).toBeVisible();
+ await page.keyboard.press('Control+k');
+ await expect(dialog).toHaveJSProperty('open',false);
+ await expect(trigger).toBeFocused();
+});
