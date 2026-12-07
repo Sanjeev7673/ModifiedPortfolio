@@ -1,13 +1,10 @@
 import './TimelineResponsive.css';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight } from 'lucide-react';
 import { Globe } from './Globe';
 import { experience, profile } from '../data/portfolio';
 
-gsap.registerPlugin(ScrollTrigger);
 
 export function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
   const projectNumber = Number(className.match(/project-entry-(\d+)/)?.[1] ?? 0);
@@ -51,7 +48,15 @@ export function Experience() {
   useEffect(() => {
     const root = timelineRef.current;
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const context = gsap.context(() => {
+    let cancelled = false;
+    let cleanup: (() => void) | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{gsap}, {ScrollTrigger}]) => {
+        if (cancelled) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const context = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('.timeline-row').forEach((row) => {
         const rule = row.querySelector<HTMLElement>('.timeline-progress-rule');
         const year = row.querySelector<HTMLElement>('.timeline-year');
@@ -77,7 +82,11 @@ export function Experience() {
         });
       });
     }, root);
-    return () => context.revert();
+        cleanup = () => context.revert();
+      }).catch(() => { /* Static timeline remains readable if animation loading fails. */ });
+    }, {rootMargin: '600px 0px'});
+    observer.observe(root);
+    return () => { cancelled = true; observer.disconnect(); cleanup?.(); };
   }, []);
 
   return (
