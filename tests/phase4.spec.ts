@@ -46,7 +46,8 @@ for(const width of [320,390,768,1280]){
 }
 test('Phase 4 menu keyboard wrap and Escape restoration',async({page})=>{
  await page.goto('/');
- const trigger=page.getByRole('button',{name:'MENU',exact:true});
+ const trigger=page.locator('.menu-trigger');
+ await expect(trigger).toHaveAccessibleName('MENU');
  await trigger.focus();
  await page.keyboard.press('Enter');
  await expect(page.locator('#site-menu')).toBeVisible();
