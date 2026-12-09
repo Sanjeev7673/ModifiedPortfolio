@@ -28,7 +28,8 @@ export function Achievements() {
   const dialog = useRef<HTMLDialogElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
 
-  const featured = collection.find(item => item.index === 7) || collection[0];
+  const spotlightOrder = [39, 7, 2, 57, 24, 25, 26, 54, 15, 41, 56];
+  const spotlight = spotlightOrder.map(index => collection.find(item => item.index === index)).filter((item): item is Print => Boolean(item));
   const years = useMemo(() => Array.from(new Set(collection.map(yearOf))).sort((a, b) => {
     if (a === 'Undated') return 1;
     if (b === 'Undated') return -1;
@@ -69,26 +70,36 @@ export function Achievements() {
           <p className="credentials-intro">A considered archive of certifications, internships and experiences. Select any document to view the original artwork and its available verification details.</p>
         </div>
 
-        {featured && (
-          <motion.article className="credential-feature" initial={reduced ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .18 }} transition={{ duration: reduced ? 0 : .55 }}>
-            <button className="credential-feature-art" onClick={() => openRecord(featured)} aria-label={'Open ' + featured.title}>
-              {featured.image && !failed.includes(featured.image)
-                ? <img src={featured.image} alt={featured.title + ' certificate'} loading="lazy" onError={() => setFailed(items => [...items, featured.image!])} />
-                : <span className="credential-art-fallback">Featured credential</span>}
-              <span className="credential-open-hint">View document ↗</span>
-            </button>
-            <div className="credential-feature-copy">
-              <span className="credential-index">SELECTED CREDENTIAL / 01</span>
-              <span className="credential-type">{featured.kind} {featured.date ? '· ' + yearOf(featured) : ''}</span>
-              <h3>{featured.title}</h3>
-              <p>{featured.issuer || 'Issuer not listed'}</p>
-              <div className="credential-feature-actions">
-                <button onClick={() => openRecord(featured)}>View certificate <span>↗</span></button>
-                {featured.url && <a href={featured.url} target="_blank" rel="noopener noreferrer">Verify credential ↗</a>}
+        {spotlight.length > 0 && (
+          <section className="credential-spotlight" aria-labelledby="credential-spotlight-title">
+            <div className="credential-spotlight-heading">
+              <div>
+                <p className="credentials-overline">Selected highlights</p>
+                <h3 id="credential-spotlight-title">Work worth<br /><em>remembering.</em></h3>
               </div>
-              <span className="credential-count">{String(collection.length).padStart(2, '0')} DOCUMENTED RECORDS IN THE ARCHIVE</span>
+              <p>Professional certifications, technical learning and hands-on internship experience — brought together before the complete archive.</p>
             </div>
-          </motion.article>
+            <div className="credential-spotlight-grid">
+              {spotlight.map((item, index) => (
+                <motion.article key={item.index} className={index === 0 ? 'credential-spotlight-card is-lead' : 'credential-spotlight-card'} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduced ? 0 : .35, delay: reduced ? 0 : Math.min(index * .035, .28) }}>
+                  <button type="button" className="credential-spotlight-button" onClick={() => openRecord(item)} aria-label={'Open ' + item.title}>
+                    <span className="credential-spotlight-art">
+                      {item.thumbnail && !failed.includes(item.thumbnail)
+                        ? <img src={item.thumbnail} alt="" loading="lazy" onError={() => setFailed(items => [...items, item.thumbnail!])} />
+                        : <span className="credential-art-fallback">{item.issuer || item.kind}</span>}
+                      <span className="credential-spotlight-number">{String(index + 1).padStart(2, '0')}</span>
+                      <span className="credential-spotlight-view">View document ↗</span>
+                    </span>
+                    <span className="credential-spotlight-copy">
+                      <span className="credential-type">{item.kind}{item.date ? ' · ' + yearOf(item) : ''}</span>
+                      <strong>{item.title}</strong>
+                      <span>{item.issuer || 'Issuer not listed'}</span>
+                    </span>
+                  </button>
+                </motion.article>
+              ))}
+            </div>
+          </section>
         )}
 
         <div className="credential-archive-head">
