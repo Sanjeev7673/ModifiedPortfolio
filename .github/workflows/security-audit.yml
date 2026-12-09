@@ -1,5 +1,7 @@
 name: Security audit
 on:
+  pull_request:
+    branches: [main]
   push:
     branches:
       - review/rectify-final
