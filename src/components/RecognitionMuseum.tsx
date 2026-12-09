@@ -10,12 +10,6 @@ const collection=records.sort((a,b)=>rank(a.index)-rank(b.index)||a.kind.localeC
 const formatDate=(date:string)=>new Date(date+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-
-const featuredOrder = [7, 2, 57, 24, 25, 26, 54, 15, 41, 56, 8, 28];
-const featuredCredentials = new Set(featuredOrder);
-const formatDate = (date: string) => new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const yearOf = (item: Print) => item.date?.slice(0, 4) || 'Undated';
 const categoryOf = (item: Print) => {
   if (item.kind === 'Certification' || item.kind === 'Digital badge') return 'Certifications';
