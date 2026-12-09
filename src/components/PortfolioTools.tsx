@@ -6,7 +6,6 @@ const sections=['home','about','self-introduction','expertise','projects','proje
 const modes=['Navigate','Resume','Globe','Settings'] as const;
 type Mode=typeof modes[number];
 
-import {answer} from './portfolioAnswers';
 import {Globe} from './Globe';
 export {Globe} from './Globe';
 export function PortfolioTools(){const [mode,M]=useState<Mode>('Navigate'),[open,O]=useState(false),[query,Q]=useState(''),[quiet,B]=useState(true),[recruit,K]=useState(false),[particles,P]=useState(true);const wantOpen=useRef(false);function setOpen(value:boolean){wantOpen.current=value;O(value)}const dialog=useRef<HTMLDialogElement>(null),progress=useRef<HTMLDivElement>(null);const trigger=useRef<HTMLElement>(null);const audio=useRef<AudioContext|null>(null);const nodes=useRef(new Set<{o:OscillatorNode;g:GainNode}>());
