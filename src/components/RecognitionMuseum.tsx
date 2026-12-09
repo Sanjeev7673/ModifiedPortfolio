@@ -81,7 +81,7 @@ export function Achievements() {
             </div>
             <div className="credential-spotlight-grid">
               {spotlight.map((item, index) => (
-                <motion.article key={item.index} className={index === 0 ? 'credential-spotlight-card is-lead' : 'credential-spotlight-card'} initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: reduced ? 0 : .35, delay: reduced ? 0 : Math.min(index * .035, .28) }}>
+                <motion.article key={item.index} className={index === 0 ? 'credential-spotlight-card is-lead' : 'credential-spotlight-card'} initial={reduced ? false : { opacity: 0, y: 34, scale: .965, rotateX: 3 }} whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }} whileHover={reduced ? undefined : { y: -9, scale: 1.018, rotateX: 2, rotateY: index % 2 === 0 ? 1.4 : -1.4 }} whileTap={reduced ? undefined : { scale: .985 }} viewport={{ once: true, amount: .12 }} style={{ transformPerspective: 1000 }} transition={{ type: 'spring', stiffness: 155, damping: 18, delay: reduced ? 0 : Math.min(index * .045, .36) }}>
                   <button type="button" className="credential-spotlight-button" onClick={() => openRecord(item)} aria-label={'Open ' + item.title}>
                     <span className="credential-spotlight-art">
                       {item.thumbnail && !failed.includes(item.thumbnail)
