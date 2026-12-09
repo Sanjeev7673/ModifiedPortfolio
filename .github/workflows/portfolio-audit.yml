@@ -1,5 +1,7 @@
 name: Portfolio audit
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [review/final-audit-rectifications, review/rectify-final]
   workflow_dispatch:

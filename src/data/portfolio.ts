@@ -5,14 +5,14 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/sanjeevkesavan/',
   location: 'Coimbatore, India',
   introduction:
-    "I build web and mobile applications, explore cloud delivery, and apply AI to practical software problems.",
+    "I focus on cloud and DevOps foundations while building web and mobile applications and applying AI to practical software problems.",
 };
 
 export const roles = [
-  'Full Stack Developer',
+  'Cloud & DevOps Engineer',
   'Cloud Engineer',
-  'DevOps Engineer',
-  'AI Enthusiast',
+  'Application Developer',
+  'Applied AI Enthusiast',
 ];
 
 export const doorSkills = [
@@ -56,6 +56,7 @@ export const projects = [
     description: 'AI-powered talent assessment connecting athletes, coaches and sponsors through video analysis, reports and leaderboards.',
     technologies: ['Flutter', 'Python', 'TensorFlow Lite', 'MediaPipe', 'Google Cloud', 'Firebase'],
     href: 'https://github.com/Sanjeev7673/SportIq',
+    status: 'Public repository linked',
     theme: 'sport',
     emblem: '01',
     image: '/images/projects/sportiq-preview.webp',
@@ -68,6 +69,7 @@ export const projects = [
     description: 'A local service marketplace connecting customers with plumbers, carpenters and technicians.',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase', 'Gemini API'],
     href: '',
+    status: 'No public repository or live demo linked',
     theme: 'local',
     emblem: '02',
     image: '/images/projects/localz-preview.webp',
@@ -80,6 +82,7 @@ export const projects = [
     description: 'A healthcare administration platform consolidating medical records across hospitals into a unified patient report.',
     technologies: ['SNS Workbench'],
     href: '',
+    status: 'No public repository or live demo linked',
     theme: 'medical',
     emblem: '03',
     image: '/images/projects/medisync-preview.webp',
@@ -92,6 +95,7 @@ export const projects = [
     description: 'An online 3D cube solving game supporting 3×3, 4×4 and 5×5 puzzles.',
     technologies: ['React', 'Three.js'],
     href: '',
+    status: 'No public repository or live demo linked',
     theme: 'cube',
     emblem: '04',
     image: '/images/projects/cubemind-preview.webp',
@@ -104,6 +108,7 @@ export const projects = [
     description: 'An AI traffic management system designed to adjust signal durations according to traffic density.',
     technologies: [],
     href: '',
+    status: 'No public repository or live demo linked',
     theme: 'traffic',
     emblem: '05',
     image: '/images/projects/traffic-preview.webp',
@@ -116,6 +121,7 @@ export const projects = [
     description: 'An e-commerce comparison platform for price, location and delivery speed across shopping platforms.',
     technologies: [],
     href: '',
+    status: 'No public repository or live demo linked',
     theme: 'cloudmart',
     emblem: '06',
     image: '/images/projects/cloudmart-preview.webp',
