@@ -86,7 +86,7 @@ export function Hero() {
         <motion.p className="hero-introduction" initial={{ opacity: 1, y: reduceMotion ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.72, duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}>
           {profile.introduction}
         </motion.p>
-        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>From interface to infrastructure.</motion.p>
+        <motion.p className="hero-support" initial={{ opacity: 1, y: reduceMotion ? 0 : 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.84, duration: reduceMotion ? 0 : 0.55 }}>Cloud delivery. Reliable systems. Practical AI.</motion.p>
         <div className="hero-actions">
           <motion.a className="pill-button pill-dark" href="#projects" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.98, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>See my work <span><ArrowRight size={16} /></span></motion.a>
           <motion.a className="pill-button pill-light" href="#contact" onPointerMove={moveMagneticTarget} onPointerLeave={resetMagneticTarget} initial={{ opacity: 1, y: reduceMotion ? 0 : 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.1, duration: reduceMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>Let&apos;s talk <ArrowUpRight size={15} /></motion.a>
@@ -116,7 +116,7 @@ export function Hero() {
         <span className="portrait-side-note">DIGITAL BUILDER <i>—</i> ALWAYS LEARNING</span>
       </div>
 
-      <div className="hero-bottomline"><span>FULL STACK · CLOUD · DEVOPS · AI</span><span>01 <i /> 06</span></div>
+      <div className="hero-bottomline"><span>CLOUD ENGINEERING · DEVOPS · AI / ML · MOBILE</span><span>01 <i /> 06</span></div>
     </section>
   );
 }
